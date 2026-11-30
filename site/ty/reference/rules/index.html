@@ -81,8 +81,8 @@
 <script type="application/ld+json">
     {
         
-        "datePublished": "2026-11-30 02:16:44Z",
-        "dateModified": "2026-11-30 02:16:44Z",
+        "datePublished": "2026-11-30 19:17:28Z",
+        "dateModified": "2026-11-30 19:17:28Z",
         
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -937,6 +937,8 @@
       
         
       
+        
+      
     
     
     
@@ -1031,6 +1033,34 @@
     
   
     Django
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/third-party/attrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    attrs
   
 
     
@@ -11322,19 +11352,15 @@ slice, so ty cannot detect every runtime failure.</p>
 <h3 id="invalid-overload"><a class="toclink" href="#invalid-overload"><code>invalid-overload</code></a></h3>
 <p>Removed in <a href="https://github.com/astral-sh/ty/releases/tag/0.0.100">0.0.100</a>.</p>
 <p><strong>Why was this rule removed?</strong></p>
-<p>Use <a href="#single-overload"><code>single-overload</code></a>, <a href="#inconsistent-overload-decorator"><code>inconsistent-overload-decorator</code></a>, <a href="#misplaced-overload-decorator"><code>misplaced-overload-decorator</code></a>, <a href="#missing-overload-implementation"><code>missing-overload-implementation</code></a>, or <a href="#inconsistent-overload-implementation"><code>inconsistent-overload-implementation</code></a>.</p>
-<p>Overload declarations and their implementations now have separate rules.</p>
+<p>This rule has been split into multiple focussed rules with different severities.</p>
+<p>Use <a href="#single-overload"><code>single-overload</code></a>, <a href="#inconsistent-overload-decorator"><code>inconsistent-overload-decorator</code></a>, <a href="#misplaced-overload-decorator"><code>misplaced-overload-decorator</code></a>,
+<a href="#missing-overload-implementation"><code>missing-overload-implementation</code></a>, and/or <a href="#inconsistent-overload-implementation"><code>inconsistent-overload-implementation</code></a> instead.</p>
 <h3 id="invalid-type-guard-call"><a class="toclink" href="#invalid-type-guard-call"><code>invalid-type-guard-call</code></a></h3>
 <p>Removed in <a href="https://github.com/astral-sh/ty/releases/tag/0.0.60">0.0.60</a>.</p>
 <p><strong>Why was this rule removed?</strong></p>
 <p>Type guard calls without a narrowing target are valid and have no narrowing effect.</p>
-<p><strong>What it does</strong></p>
-<p>Checks for type guard function calls without a valid target.</p>
-<p><strong>Why is this bad?</strong></p>
-<p>The first non-keyword non-variadic argument to a type guard function
-is its target and must map to a symbol.</p>
-<p>Starred (<code>is_str(*a)</code>), literal (<code>is_str(42)</code>) and other non-symbol-like
-expressions are invalid as narrowing targets.</p>
+<p><strong>What it did</strong></p>
+<p>Checked for type guard function calls without a valid target.</p>
 <p><strong>Examples</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-292-1" name="__codelineno-292-1" href="#__codelineno-292-1"></a><span class="k">[environment]</span>
 <a id="__codelineno-292-2" name="__codelineno-292-2" href="#__codelineno-292-2"></a><span class="n">python-version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3.13&quot;</span>
@@ -11355,8 +11381,10 @@ expressions are invalid as narrowing targets.</p>
 <h3 id="mismatched-type-name"><a class="toclink" href="#mismatched-type-name"><code>mismatched-type-name</code></a></h3>
 <p>Removed in <a href="https://github.com/astral-sh/ty/releases/tag/0.0.108">0.0.108</a>.</p>
 <p><strong>Why was this rule removed?</strong></p>
-<p>Use <a href="#mismatched-enum-name"><code>mismatched-enum-name</code></a>, <a href="#mismatched-namedtuple-name"><code>mismatched-namedtuple-name</code></a>, <a href="#mismatched-newtype-name"><code>mismatched-newtype-name</code></a>, <a href="#mismatched-paramspec-name"><code>mismatched-paramspec-name</code></a>, <a href="#mismatched-type-alias-name"><code>mismatched-type-alias-name</code></a>, <a href="#mismatched-typeddict-name"><code>mismatched-typeddict-name</code></a>, <a href="#mismatched-typevar-name"><code>mismatched-typevar-name</code></a>, and/or <a href="#mismatched-typevartuple-name"><code>mismatched-typevartuple-name</code></a>.</p>
-<p>Name mismatches now have a separate rule for each kind of type.</p>
+<p>This rule has been split into a separate rule for each kind of type.</p>
+<p>Use <a href="#mismatched-enum-name"><code>mismatched-enum-name</code></a>, <a href="#mismatched-namedtuple-name"><code>mismatched-namedtuple-name</code></a>, <a href="#mismatched-newtype-name"><code>mismatched-newtype-name</code></a>,
+<a href="#mismatched-paramspec-name"><code>mismatched-paramspec-name</code></a>, <a href="#mismatched-type-alias-name"><code>mismatched-type-alias-name</code></a>, <a href="#mismatched-typeddict-name"><code>mismatched-typeddict-name</code></a>,
+<a href="#mismatched-typevar-name"><code>mismatched-typevar-name</code></a>, and/or <a href="#mismatched-typevartuple-name"><code>mismatched-typevartuple-name</code></a> instead.</p>
 
 
 
@@ -11377,7 +11405,7 @@ expressions are invalid as narrowing targets.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 02:16:44 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 19:17:28 UTC">November 30, 2026</span>
   </span>
 
     
