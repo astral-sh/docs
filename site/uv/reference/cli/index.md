@@ -6185,7 +6185,7 @@ However, in some cases, you may want to use the platform's native certificate st
 ```
 Accepts either a version (e.g., `0.0.1`) which will be treated as an exact pin, a version specifier (e.g., `>=0.0.1`), or `latest` to use the latest available version.
 
-By default, the exact version resolved in `uv.lock` will be used when `ty` is a project dependency or a dependency in the project's `dev` group. Otherwise, a constrained version range of ty will be used (e.g., `>=0.0,<0.1`).
+By default, uv uses the exact version resolved in `uv.lock` when `ty` is a project dependency or a dependency in the project's `dev` group. Otherwise, uv uses the latest available version of ty that satisfies `>=0,<2`.
 ```
 
 [`--upgrade`](#uv-check--upgrade), `-U` : Allow package upgrades, ignoring pinned versions in any existing output file. Implies `--refresh`
