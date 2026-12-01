@@ -230,6 +230,10 @@ The `uv pip install` and `uv pip sync` commands can install dependencies from `p
 
 The `uv python install --default` option installs `python` and `python3` executables alongside the versioned executable, making a uv-managed Python available without specifying its minor version. When no version is requested and no `.python-version` file is found, enabling this feature also makes `uv python install` create these executables by default. See [installing Python executables](../python-versions/#installing-python-executables) for details about the installation location and handling of existing executables.
 
+### [`reject-dynamic-version-exact`](#reject-dynamic-version-exact)
+
+uv rejects overrides and exclusions scoped to an exact version of a local package whose dynamic version is omitted from the lockfile. The version can change between builds, even if the scope does not match the current build. Omit `version` from the scope or declare a static package version.
+
 ### [`relocatable-envs-default`](#relocatable-envs-default)
 
 uv creates relocatable virtual environments by default, using relative paths in their entry point and activation scripts. This allows the environment to be moved without invalidating those scripts, although arbitrary binaries and nonstandard scripts are not guaranteed to be relocatable. Use `uv venv --no-relocatable` to opt out.

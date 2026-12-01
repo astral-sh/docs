@@ -2860,6 +2860,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reject-dynamic-version-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reject-dynamic-version-exact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#relocatable-envs-default" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4607,6 +4618,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reject-dynamic-version-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reject-dynamic-version-exact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#relocatable-envs-default" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5084,6 +5106,11 @@ its minor version. When no version is requested and no <code>.python-version</co
 enabling this feature also makes <code>uv python install</code> create these executables by default.
 See <a href="../python-versions/#installing-python-executables">installing Python executables</a> for
 details about the installation location and handling of existing executables.</p>
+<h3 id="reject-dynamic-version-exact"><a class="toclink" href="#reject-dynamic-version-exact"><code>reject-dynamic-version-exact</code></a></h3>
+<p>uv rejects overrides and exclusions scoped to an exact version of a local package whose
+dynamic version is omitted from the lockfile. The version can change between builds, even if
+the scope does not match the current build. Omit <code>version</code> from the scope or declare a
+static package version.</p>
 <h3 id="relocatable-envs-default"><a class="toclink" href="#relocatable-envs-default"><code>relocatable-envs-default</code></a></h3>
 <p>uv creates relocatable virtual environments by default, using relative paths in their entry
 point and activation scripts. This allows the environment to be moved without invalidating
