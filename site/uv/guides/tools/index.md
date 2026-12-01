@@ -215,12 +215,12 @@ To upgrade a tool, use `uv tool upgrade`:
 $ uv tool upgrade ruff
 ```
 
-Tool upgrades will respect the version constraints provided when installing the tool. For example, `uv tool install ruff >=0.3,<0.4` followed by `uv tool upgrade ruff` will upgrade Ruff to the latest version in the range `>=0.3,<0.4`.
+Tool upgrades will respect the version constraints provided when installing the tool. For example, `uv tool install "ruff>=0.3,<0.4"` followed by `uv tool upgrade ruff` will upgrade Ruff to the latest version in the range `>=0.3,<0.4`.
 
 To instead replace the version constraints, re-install the tool with `uv tool install`:
 
 ```
-$ uv tool install ruff>=0.4
+$ uv tool install "ruff>=0.4"
 ```
 
 To instead upgrade all tools:
