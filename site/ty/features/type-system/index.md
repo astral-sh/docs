@@ -19,16 +19,19 @@ def split_paths(paths: str) -> list[Path]:
 ty has first-class support for intersection types. In contrast to a union type `A | B`, which means "*either* A *or* B", an intersection type `A & B` means "*both* A *and* B". Type narrowing in ty is based on intersections. For example, notice how we can call `obj.serialize_json()` *and* access the `.version` property in the following function:
 
 ```
+import json
+
+
 def output_as_json(obj: Serializable) -> str:
     if isinstance(obj, Versioned):
         reveal_type(obj)  # reveals: Serializable & Versioned
 
-        return str({"data": obj.serialize_json(), "version": obj.version})
+        return json.dumps({"data": obj.serialize_json(), "version": obj.version})
     else:
         return obj.serialize_json()
 ```
 
-(Full example in the [playground](https://play.ty.dev/39241435-5e78-4ce9-817f-ce65be73a6ed))
+(Full example in the [playground](https://play.ty.dev/e5a20bf2-ab27-4a39-a412-6aba989cd96d))
 
 Intersections can also be built using gradual types like `Any` or its implicit counterpart `Unknown`. For example, imagine you call into untyped (third party) code that returns an object of type `Unknown`. Narrowing the type of that object using `isinstance` will result in an intersection type `Unknown & Iterable`. This type allows you to use `obj` as an iterable. But more importantly, it still gives you access to attributes defined on the original unknown type (`.description`, in this example):
 

@@ -53,6 +53,8 @@ For a project with no explicitly configured environment, ty searches for one in 
 1. An active [`base` Conda environment](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html#listing-environments) containing Python.
 1. A `python3` or `python` interpreter on `PATH`.
 
+For [scripts with inline metadata](../scripts/), ty skips the project-local `.venv` during automatic discovery. To use that environment, activate it or pass `--python .venv` from the project root. To check each script in a separate environment containing its declared dependencies, enable the [uv integration for scripts](../scripts/#on-the-command-line).
+
 Note
 
 When using project management tools such as uv or Poetry, the `run` command usually activates the virtual environment automatically, causing it to be naturally detected by ty.

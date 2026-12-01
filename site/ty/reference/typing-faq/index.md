@@ -279,7 +279,7 @@ ty doesn't currently have a flag called `--strict`, but it is reasonably strict 
 
 ## [Why doesn't ty warn about missing type annotations?](#why-doesnt-ty-warn-about-missing-type-annotations)
 
-ty does not report an error for unannotated function parameters, return types, or variables. It infers types where it can and uses [`Unknown`](#what-is-the-unknown-type-and-when-does-it-appear) when it cannot, while still providing useful diagnostics.
+ty does not report an error for unannotated function parameters, return types, or variables. It infers types where it can ([return type inference](../configuration/#return-type-inference) is opt-in) and uses [`Unknown`](#what-is-the-unknown-type-and-when-does-it-appear) when it cannot, while still providing useful diagnostics.
 
 If you are looking for the equivalent of mypy's [`disallow_untyped_defs`](https://mypy.readthedocs.io/en/stable/config_file.html#confval-disallow_untyped_defs) (error code: `no-untyped-def`), Ruff provides this as a set of opt-in lint rules via its [`flake8-annotations` (`ANN`)](https://docs.astral.sh/ruff/rules/#flake8-annotations-ann) rule group.
 
@@ -324,6 +324,8 @@ For monorepos with multiple Python packages, you have a few options:
    ty check --project packages/package-b
    ```
 
+   Note that this solution will only work if each package has its own has its own [ty configuration](../../configuration/#configuration-files)
+
 1. **Configure multiple source roots**: Use [`environment.root`](../configuration/#root) to specify multiple source directories:
 
    ```
@@ -337,9 +339,9 @@ You can follow [this issue](https://github.com/astral-sh/ty/issues/819) to get u
 
 ## [Does ty support inline script metadata (PEP 723)?](#does-ty-support-pep-723-inline-metadata-scripts)
 
-Yes! (But you have to opt in.)
+Yes! (But you have to opt in for the full experience.)
 
-Set [`project-manager.script`](../configuration/#script) to `"uv"` or use `uv check --script script.py` to check a script with its declared dependencies. See [Checking standalone scripts](../../scripts/) for instructions on how to check multiple scripts together or how to enable support in your editor.
+By default, ty will honour [inline configuration](https://packaging.python.org/en/latest/specifications/inline-script-metadata/#inline-script-metadata) in your scripts, such as the `requires-python` field or settings in a `[tool.ty]` table. However, ty may not be able to resolve all of your imports unless you explicitly opt in. To check a script with its declared dependencies installed, you'll need to set [`project-manager.script`](../configuration/#script) to `"uv"` or use `uv check --script script.py`. See [Checking standalone scripts](../../scripts/) for instructions on how to check multiple scripts together or how to enable support in your editor.
 
 Follow [this issue](https://github.com/astral-sh/ty/issues/691) for further discussion of script support.
 

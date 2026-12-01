@@ -81,8 +81,8 @@
 <script type="application/ld+json">
     {
         
-        "datePublished": "2026-11-30 19:17:28Z",
-        "dateModified": "2026-11-30 19:17:28Z",
+        "datePublished": "2026-12-01 16:20:58Z",
+        "dateModified": "2026-12-01 16:20:58Z",
         
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -1293,6 +1293,8 @@
       
         
       
+        
+      
     
     
     
@@ -1562,6 +1564,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1789,12 +1819,15 @@ that Django generates.</p>
 <p>We support the following features:</p>
 <ul>
 <li>Type inference and assignment checking for model fields, including nullable fields declared with <code>null=True</code>.</li>
-<li>Recognition of automatic <code>id</code> fields and the <code>pk</code> alias, whose type follows the model's primary key.</li>
-<li>Inference of types for forward foreign-key relationships and their generated <code>&lt;field&gt;_id</code> attributes.
-    The ID type follows the related primary key or the field selected with <code>to_field</code>.</li>
+<li>Recognition of automatic <code>id</code> fields on concrete models. When a model has a primary key,
+    the <code>pk</code> alias takes its type from that key.</li>
+<li>Inference of types for forward foreign-key relationships, forward one-to-one relationships, and
+    their generated <code>&lt;field&gt;_id</code> attributes. The ID type follows the related primary key or the
+    field selected with <code>to_field</code>.</li>
 <li>Inference of return types for <code>get_&lt;field&gt;_display()</code> methods generated for fields with choices.</li>
 <li>Inference of return types for <code>get_next_by_&lt;field&gt;()</code> and <code>get_previous_by_&lt;field&gt;()</code> methods generated
     for non-nullable date and datetime fields.</li>
+<li>Support for overriding a base model's <code>Meta</code> class.</li>
 </ul>
 <h3 id="fields-and-relationships"><a class="toclink" href="#fields-and-relationships">Fields and relationships</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">reveal_type</span>
@@ -1863,8 +1896,9 @@ it checks the value against the field's type.</p>
 <p>ty does not yet check field values or field names in model constructors, or field names in queries.</p>
 </li>
 <li>
-<p>String references alone do not give ty enough information to infer a foreign key's target model.
-    Rather, you must provide an explicit annotation to supply the target type:</p>
+<p>String references alone do not give ty enough information to infer the target model of a
+    foreign-key or one-to-one relationship. Rather, you must provide an explicit annotation to supply
+    the target type:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Review</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">book</span><span class="p">:</span> <span class="s2">&quot;models.ForeignKey[Book]&quot;</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="s2">&quot;Book&quot;</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span>
@@ -1898,7 +1932,7 @@ it checks the value against the field's type.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 19:17:28 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 16:20:58 UTC">December 1, 2026</span>
   </span>
 
     
