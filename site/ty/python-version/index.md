@@ -26,9 +26,9 @@ By default, the lower bound of the project's [`requires-python`](https://packagi
 
 For [scripts with inline metadata](../scripts/), ty uses the script's inline `environment.python-version` if set, then the lower bound of its `requires-python` field. If the inline metadata has neither setting and contains no `[tool.ty]` table, the script can inherit the project's Python version.
 
-For either scripts or larger projects, if the `requires-python` field is not available but a virtual environment *has* been configured or detected, ty will try to infer the Python version being used from the virtual environment's metadata.
+For either scripts or larger projects, if the `requires-python` field is not available but a virtual or system environment *has* been configured or detected, ty will try to infer the Python version being used from that environment's metadata or layout.
 
-If no virtual environment is present or inferring the Python version from the metadata fails, ty will fall back to the default [`python-version`](../reference/configuration/#python-version).
+If no environment can be detected, or inferring the Python version from the environment fails, ty will fall back to the default [`python-version`](../reference/configuration/#python-version).
 
 The Python version may also be explicitly specified using the [`python-version`](../reference/configuration/#python-version) setting or the [`--python-version`](../reference/cli/#ty-check--python-version) flag.
 

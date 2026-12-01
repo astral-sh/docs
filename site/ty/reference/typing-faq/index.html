@@ -81,8 +81,8 @@
 <script type="application/ld+json">
     {
         
-        "datePublished": "2026-11-30 19:17:28Z",
-        "dateModified": "2026-11-30 19:17:28Z",
+        "datePublished": "2026-12-01 16:20:58Z",
+        "dateModified": "2026-12-01 16:20:58Z",
         
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -1144,6 +1144,8 @@
       
         
       
+        
+      
     
     
     
@@ -1612,6 +1614,34 @@
     
   
     ty-extensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning
   
 
     
@@ -2180,8 +2210,9 @@ there are some easy ways to enable stricter type-checking on your code. See
 details.</p>
 <h2 id="why-doesnt-ty-warn-about-missing-type-annotations"><a class="toclink" href="#why-doesnt-ty-warn-about-missing-type-annotations">Why doesn't ty warn about missing type annotations?</a></h2>
 <p>ty does not report an error for unannotated function parameters, return types, or variables. It infers
-types where it can and uses <a href="#what-is-the-unknown-type-and-when-does-it-appear"><code>Unknown</code></a> when it
-cannot, while still providing useful diagnostics.</p>
+types where it can (<a href="../configuration/#return-type-inference">return type inference</a> is opt-in)
+and uses <a href="#what-is-the-unknown-type-and-when-does-it-appear"><code>Unknown</code></a> when it cannot, while still
+providing useful diagnostics.</p>
 <p>If you are looking for the equivalent of mypy's
 <a href="https://mypy.readthedocs.io/en/stable/config_file.html#confval-disallow_untyped_defs"><code>disallow_untyped_defs</code></a>
 (error code: <code>no-untyped-def</code>), Ruff provides this as a set of opt-in lint rules via its
@@ -2244,6 +2275,8 @@ uses the current working directory or the <code>--project</code> option to deter
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ty<span class="w"> </span>check<span class="w"> </span>--project<span class="w"> </span>packages/package-a
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ty<span class="w"> </span>check<span class="w"> </span>--project<span class="w"> </span>packages/package-b
 </code></pre></div>
+<p>Note that this solution will only work if each package has its own has its own
+<a href="../../configuration/#configuration-files">ty configuration</a></p>
 </li>
 <li>
 <p><strong>Configure multiple source roots</strong>: Use <a href="../configuration/#root"><code>environment.root</code></a> to specify
@@ -2258,9 +2291,12 @@ in which ty thinks something is importable when it wouldn't be at runtime.</p>
 <p>You can follow <a href="https://github.com/astral-sh/ty/issues/819">this issue</a> to get updates on this
 topic.</p>
 <h2 id="does-ty-support-pep-723-inline-metadata-scripts"><a class="toclink" href="#does-ty-support-pep-723-inline-metadata-scripts">Does ty support inline script metadata (PEP 723)?</a></h2>
-<p>Yes! (But you have to opt in.)</p>
-<p>Set <a href="../configuration/#script"><code>project-manager.script</code></a> to <code>"uv"</code> or use <code>uv check --script script.py</code>
-to check a script with its declared dependencies. See <a href="../../scripts/">Checking standalone scripts</a>
+<p>Yes! (But you have to opt in for the full experience.)</p>
+<p>By default, ty will honour <a href="https://packaging.python.org/en/latest/specifications/inline-script-metadata/#inline-script-metadata">inline configuration</a>
+in your scripts, such as the <code>requires-python</code> field or settings in a <code>[tool.ty]</code> table. However,
+ty may not be able to resolve all of your imports unless you explicitly opt in. To check a script
+with its declared dependencies installed, you'll need to set <a href="../configuration/#script"><code>project-manager.script</code></a>
+to <code>"uv"</code> or use <code>uv check --script script.py</code>. See <a href="../../scripts/">Checking standalone scripts</a>
 for instructions on how to check multiple scripts together or how to enable support in your editor.</p>
 <p>Follow <a href="https://github.com/astral-sh/ty/issues/691">this issue</a> for further discussion of script support.</p>
 <h2 id="is-there-a-pre-commit-hook-for-ty"><a class="toclink" href="#is-there-a-pre-commit-hook-for-ty">Is there a pre-commit hook for ty?</a></h2>
@@ -2287,7 +2323,7 @@ for instructions on how to check multiple scripts together or how to enable supp
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 19:17:28 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 16:20:58 UTC">December 1, 2026</span>
   </span>
 
     
