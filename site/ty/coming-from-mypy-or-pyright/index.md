@@ -11,6 +11,18 @@ This guide helps you migrate a project from [mypy](https://mypy.readthedocs.io/e
 - Unlike mypy, ty checks the bodies of unannotated functions unconditionally, so there is no ty rule corresponding to mypy's `check_untyped_defs` setting. The equivalent pyright setting is `analyzeUnannotatedFunctions = true`.
 - ty does not have an equivalent to mypy plugins, but we do have [built-in support for select popular libraries](../features/third-party/).
 
+## [Third-party type stubs](#third-party-type-stubs)
+
+ty, mypy, and pyright all bundle type stubs (`.pyi` files) for the Python standard library from [typeshed](https://github.com/python/typeshed). Pyright also bundles [stubs for many third-party libraries](https://github.com/python/typeshed/tree/main/stubs). With ty, you install those stubs separately so you can match them to the version of the library you use. For example, if bundled stubs are out of date, a type checker may report that a recently added function doesn't exist.
+
+Without stubs, ty can still infer types from a library's Python source, even if the library has no `py.typed` marker. If you see less precise types for a third-party package after switching to ty, check whether a stub package is available. ty automatically uses stub packages installed in your project's [Python environment](../modules/#python-environment), including any you already use with mypy.
+
+You can find most typeshed stub packages on PyPI under the name `types-<library>`. For example, if your project uses PyYAML, you can add the stubs for the `yaml` module with uv.
+
+```
+uv add --dev types-PyYAML
+```
+
 ## [Stricter checking with ty](#stricter-checking-with-ty)
 
 For both mypy and pyright, "strict" mode enables several error codes that are otherwise disabled by default, but also makes fundamental changes to how type inference and type checking work. Mypy's strict mode includes `--check-untyped-defs`, for example, without which unannotated functions are left unchecked; pyright's strict mode includes `strictListInference`, without which `[1, "foo"]` will be inferred as having type `list[Unknown]` rather than `list[int | str]` or similar.

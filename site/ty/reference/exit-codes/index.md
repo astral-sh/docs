@@ -1,8 +1,8 @@
 # [Exit codes](#exit-codes)
 
-The ty command line interface uses the following exit codes:
+The `ty check` command uses the following exit codes:
 
-| Exit code | Description | | --- | --- | | `0` | no violations with severity `warning` or higher were found | | `1` | violations with severity `warning` or higher were found | | `2` | invalid CLI options, invalid configuration, or IO errors | | `101` | internal error |
+| Exit code | Description | | --- | --- | | `0` | no violations with severity `warning` or higher were found | | `1` | violations with severity `warning` or higher were found | | `2` | invalid CLI options, invalid configuration, or IO errors | | `101` | internal error | | `130` | type checking was interrupted by Ctrl+C |
 
 ty supports three command line arguments that change how exit codes work:
 
