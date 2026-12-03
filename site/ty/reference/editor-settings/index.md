@@ -6,7 +6,7 @@ The editor settings supported by ty's language server, as well as the settings s
 
 In-editor configuration of ty's settings. The inline settings always take precedence over the settings from configuration files, including the configuration specified with [`configurationFile`](#configurationfile).
 
-Consult [the configuration reference](../../configuration/) for a list of all supported configuration options.
+Consult [the configuration reference](../configuration/) for a list of all supported configuration options.
 
 **Default value**: `null`
 
