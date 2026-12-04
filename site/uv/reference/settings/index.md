@@ -378,7 +378,9 @@ ______________________________________________________________________
 
 The proxy indexes to use when resolving and downloading packages.
 
-`proxy-for` names a configured upstream index, `url` sets the proxy's Simple API URL, and `artifact-base-url` sets its package download URL prefix. uv records upstream URLs in lockfiles.
+`proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+
+In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
 
 **Default value**: `[]`
 
@@ -1330,7 +1332,7 @@ url = "https://download.pytorch.org/whl/cu130"
 ```
 
 ```
-[[tool.uv.index]]
+[[index]]
 name = "pytorch"
 url = "https://download.pytorch.org/whl/cu130"
 ```
@@ -1812,7 +1814,9 @@ ______________________________________________________________________
 
 The proxy indexes to use when resolving and downloading packages.
 
-`proxy-for` names a configured upstream index, `url` sets the proxy's Simple API URL, and `artifact-base-url` sets its package download URL prefix. uv records upstream URLs in lockfiles.
+`proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+
+In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
 
 **Default value**: `"[]"`
 
@@ -1834,12 +1838,12 @@ proxy-for = "pypi"
 ```
 
 ```
-[[tool.uv.index]]
+[[index]]
 name = "pypi"
 url = "https://pypi.org/simple/"
 default = true
 
-[[tool.uv.proxy-index]]
+[[proxy-index]]
 name = "socket"
 url = "https://proxy.example.com/simple/"
 artifact-base-url = "https://proxy.example.com/files/"

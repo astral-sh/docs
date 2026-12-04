@@ -4113,10 +4113,8 @@ building:</p>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># Python</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>uv<span class="w"> </span>run<span class="w"> </span>--only-group<span class="o">=</span>check<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>.
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Markdown, YAML, and other files (requires Node.js)</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>npx<span class="w"> </span>prettier@3.9.0<span class="w"> </span>--write<span class="w"> </span>.
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># or in Docker</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>.:/src/<span class="w"> </span>-w<span class="w"> </span>/src/<span class="w"> </span>node:alpine<span class="w"> </span>npx<span class="w"> </span>prettier@3.9.0<span class="w"> </span>--write<span class="w"> </span>.
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Markdown</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>uv<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>--only-group<span class="o">=</span>check<span class="w"> </span>rumdl<span class="w"> </span>fmt<span class="w"> </span>.
 </code></pre></div>
 <h2 id="linting"><a class="toclink" href="#linting">Linting</a></h2>
 <p>Linting requires <a href="https://github.com/koalaman/shellcheck">shellcheck</a> and
@@ -4215,13 +4213,10 @@ visualize parallel requests and find any spots where uv is CPU-bound. Example us
 <p>Install the <a href="https://www.rust-lang.org/tools/install">Rust toolchain</a>.</p>
 </li>
 <li>
-<p>Install <a href="https://nodejs.org/en/download">Node</a> - needed to run Prettier to format the docs</p>
+<p>Run <code>cargo dev generate-all</code> to update the generated documentation.</p>
 </li>
 <li>
-<p>Run <code>cargo dev generate-all</code>, to update any auto-generated documentation.</p>
-</li>
-<li>
-<p>Run the development server with:</p>
+<p>Start the development server.</p>
 </li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--only-group<span class="w"> </span>docs<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>-f<span class="w"> </span>mkdocs.yml
@@ -4231,7 +4226,7 @@ visualize parallel requests and find any spots where uv is CPU-bound. Example us
 <p>Documentation is deployed automatically on release by publishing to the
 <a href="https://github.com/astral-sh/docs">Astral documentation</a> repository, which itself deploys via
 Cloudflare Pages.</p>
-<p>After making changes to the documentation, <a href="#formatting">format the markdown files</a> using Prettier.</p>
+<p>After editing the documentation, <a href="#formatting">format the Markdown files</a> with rumdl.</p>
 <h2 id="development-code-signing-on-macos"><a class="toclink" href="#development-code-signing-on-macos">Development code signing on macOS</a></h2>
 <p>Code signing can only be performed by Astral team members.</p>
 <p>Code signing on macOS can improve developer experience when running tests, e.g., when running tests

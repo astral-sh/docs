@@ -2970,6 +2970,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uv_default_index_is_proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_DEFAULT_INDEX_IS_PROXY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#uv_dev" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3183,6 +3194,17 @@
     <span class="md-ellipsis">
       
         UV_INDEX_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_index_name_artifact_base_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_INDEX_{name}_ARTIFACT_BASE_URL
       
     </span>
   </a>
@@ -3799,6 +3821,39 @@
     <span class="md-ellipsis">
       
         UV_PROJECT_ENVIRONMENT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index_name_artifact_base_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index_name_proxy_for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX_{name}_PROXY_FOR
       
     </span>
   </a>
@@ -5871,6 +5926,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uv_default_index_is_proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_DEFAULT_INDEX_IS_PROXY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#uv_dev" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6084,6 +6150,17 @@
     <span class="md-ellipsis">
       
         UV_INDEX_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_index_name_artifact_base_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_INDEX_{name}_ARTIFACT_BASE_URL
       
     </span>
   </a>
@@ -6700,6 +6777,39 @@
     <span class="md-ellipsis">
       
         UV_PROJECT_ENVIRONMENT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index_name_artifact_base_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_proxy_index_name_proxy_for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PROXY_INDEX_{name}_PROXY_FOR
       
     </span>
   </a>
@@ -8104,6 +8214,11 @@ script, to include the name of the wrapper script in the output file.</p>
 <p><small class="added-in">added in <code>0.4.23</code></small></p>
 <p>Equivalent to the <code>--default-index</code> command-line argument. If set, uv will use
 this index as the default index when searching for packages.</p>
+<h3 id="uv_default_index_is_proxy"><a class="toclink" href="#uv_default_index_is_proxy"><code>UV_DEFAULT_INDEX_IS_PROXY</code></a></h3>
+<p><small class="added-in">added in <code>0.13.13</code></small></p>
+<p>If the default index is just the URL of a configured proxy, use its upstream at the
+same priority. This lets older clients keep using the proxy URL as their default index
+while uv records upstream URLs in lockfiles.</p>
 <h3 id="uv_dev"><a class="toclink" href="#uv_dev"><code>UV_DEV</code></a></h3>
 <p><small class="added-in">added in <code>0.8.7</code></small></p>
 <p>Equivalent to the <code>--dev</code> command-line argument. If set, uv will include
@@ -8189,6 +8304,10 @@ that contains the package.</p>
 <p>Equivalent to the <code>--index-url</code> command-line argument. If set, uv will use this
 URL as the default index when searching for packages.
 (Deprecated: use <code>UV_DEFAULT_INDEX</code> instead.)</p>
+<h3 id="uv_index_name_artifact_base_url"><a class="toclink" href="#uv_index_name_artifact_base_url"><code>UV_INDEX_{name}_ARTIFACT_BASE_URL</code></a></h3>
+<p><small class="added-in">added in <code>0.13.13</code></small></p>
+<p>Sets or overrides <code>artifact-base-url</code> for a named index.
+For an index named <code>my-index</code>, set <code>UV_INDEX_MY_INDEX_ARTIFACT_BASE_URL</code>.</p>
 <h3 id="uv_index_name_password"><a class="toclink" href="#uv_index_name_password"><code>UV_INDEX_{name}_PASSWORD</code></a></h3>
 <p><small class="added-in">added in <code>0.4.23</code></small></p>
 <p>Provides the HTTP Basic authentication password for a named index.</p>
@@ -8421,6 +8540,19 @@ as the overrides file. Uses space-separated list of files.</p>
 <p>Specifies the path to the directory to use for a project virtual environment.</p>
 <p>See the <a href="../../concepts/projects/config/#project-environment-path">project documentation</a>
 for more details.</p>
+<h3 id="uv_proxy_index"><a class="toclink" href="#uv_proxy_index"><code>UV_PROXY_INDEX</code></a></h3>
+<p><small class="added-in">added in <code>0.13.13</code></small></p>
+<p>A whitespace-separated list of named <a href="../../concepts/indexes/#proxy-indexes">proxy indexes</a>
+in the form <code>name=URL</code>. For each proxy, set <code>UV_PROXY_INDEX_{name}_PROXY_FOR</code> and
+<code>UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL</code>.</p>
+<h3 id="uv_proxy_index_name_artifact_base_url"><a class="toclink" href="#uv_proxy_index_name_artifact_base_url"><code>UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL</code></a></h3>
+<p><small class="added-in">added in <code>0.13.13</code></small></p>
+<p>The URL prefix for package downloads from a proxy declared in <code>UV_PROXY_INDEX</code>.
+For a proxy named <code>my-mirror</code>, set <code>UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL</code>.</p>
+<h3 id="uv_proxy_index_name_proxy_for"><a class="toclink" href="#uv_proxy_index_name_proxy_for"><code>UV_PROXY_INDEX_{name}_PROXY_FOR</code></a></h3>
+<p><small class="added-in">added in <code>0.13.13</code></small></p>
+<p>The upstream index name or Simple API URL for a proxy declared in <code>UV_PROXY_INDEX</code>.
+For a proxy named <code>my-mirror</code>, set <code>UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR</code>.</p>
 <h3 id="uv_publish_check_url"><a class="toclink" href="#uv_publish_check_url"><code>UV_PUBLISH_CHECK_URL</code></a></h3>
 <p><small class="added-in">added in <code>0.4.30</code></small></p>
 <p>Equivalent to the <code>--check-url</code> command-line argument in <code>uv publish</code>.
