@@ -1268,6 +1268,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -3785,6 +3786,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -5372,6 +5374,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -6677,6 +6680,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -7267,6 +7271,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -7872,6 +7877,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -8439,6 +8445,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -11460,6 +11467,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -12083,6 +12091,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -12771,6 +12780,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator
@@ -14321,6 +14331,7 @@ Possible values:
 - `x86_64-linux-android`: An `x86_64` Android target
 - `wasm32-pyodide2024`: A wasm32 target using the Pyodide 2024 platform. Meant for use with Python 3.12. See <https://pyodide.org/en/stable/development/abi/312.html>
 - `wasm32-pyodide2025`: A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13. See <https://pyodide.org/en/stable/development/abi/313.html>
+- `wasm32-pyemscripten_2026_0`: A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14. See <https://pyodide.org/en/stable/development/abi/314.html>
 - `arm64-apple-ios`: An ARM64 target for iOS device
 - `arm64-apple-ios-simulator`: An ARM64 target for iOS simulator
 - `x86_64-apple-ios-simulator`: An `x86_64` target for iOS simulator

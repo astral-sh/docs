@@ -108,6 +108,12 @@ added in `0.4.23`
 
 Equivalent to the `--default-index` command-line argument. If set, uv will use this index as the default index when searching for packages.
 
+### [`UV_DEFAULT_INDEX_IS_PROXY`](#uv_default_index_is_proxy)
+
+added in `0.13.13`
+
+If the default index is just the URL of a configured proxy, use its upstream at the same priority. This lets older clients keep using the proxy URL as their default index while uv records upstream URLs in lockfiles.
+
 ### [`UV_DEV`](#uv_dev)
 
 added in `0.8.7`
@@ -233,6 +239,12 @@ For example, if set to `unsafe-best-match`, uv will consider versions of a given
 added in `0.0.5`
 
 Equivalent to the `--index-url` command-line argument. If set, uv will use this URL as the default index when searching for packages. (Deprecated: use `UV_DEFAULT_INDEX` instead.)
+
+### [`UV_INDEX_{name}_ARTIFACT_BASE_URL`](#uv_index_name_artifact_base_url)
+
+added in `0.13.13`
+
+Sets or overrides `artifact-base-url` for a named index. For an index named `my-index`, set `UV_INDEX_MY_INDEX_ARTIFACT_BASE_URL`.
 
 ### [`UV_INDEX_{name}_PASSWORD`](#uv_index_name_password)
 
@@ -589,6 +601,24 @@ added in `0.4.4`
 Specifies the path to the directory to use for a project virtual environment.
 
 See the [project documentation](../../concepts/projects/config/#project-environment-path) for more details.
+
+### [`UV_PROXY_INDEX`](#uv_proxy_index)
+
+added in `0.13.13`
+
+A whitespace-separated list of named [proxy indexes](../../concepts/indexes/#proxy-indexes) in the form `name=URL`. For each proxy, set `UV_PROXY_INDEX_{name}_PROXY_FOR` and `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`.
+
+### [`UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`](#uv_proxy_index_name_artifact_base_url)
+
+added in `0.13.13`
+
+The URL prefix for package downloads from a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL`.
+
+### [`UV_PROXY_INDEX_{name}_PROXY_FOR`](#uv_proxy_index_name_proxy_for)
+
+added in `0.13.13`
+
+The upstream index name or Simple API URL for a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`.
 
 ### [`UV_PUBLISH_CHECK_URL`](#uv_publish_check_url)
 

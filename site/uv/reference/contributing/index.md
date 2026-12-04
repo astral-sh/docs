@@ -139,10 +139,8 @@ cargo fmt --all
 # Python
 uv run --only-group=check ruff format .
 
-# Markdown, YAML, and other files (requires Node.js)
-npx prettier@3.9.0 --write .
-# or in Docker
-docker run --rm -v .:/src/ -w /src/ node:alpine npx prettier@3.9.0 --write .
+# Markdown
+uv run --locked --only-group=check rumdl fmt .
 ```
 
 ## [Linting](#linting)
@@ -257,9 +255,8 @@ RUST_LOG=trace uv
 To preview any changes to the documentation locally:
 
 1. Install the [Rust toolchain](https://www.rust-lang.org/tools/install).
-1. Install [Node](https://nodejs.org/en/download) - needed to run Prettier to format the docs
-1. Run `cargo dev generate-all`, to update any auto-generated documentation.
-1. Run the development server with:
+1. Run `cargo dev generate-all` to update the generated documentation.
+1. Start the development server.
 
 ```
 uv run --only-group docs mkdocs serve -f mkdocs.yml
@@ -269,7 +266,7 @@ The documentation should then be available locally at <http://127.0.0.1:8000/uv/
 
 Documentation is deployed automatically on release by publishing to the [Astral documentation](https://github.com/astral-sh/docs) repository, which itself deploys via Cloudflare Pages.
 
-After making changes to the documentation, [format the markdown files](#formatting) using Prettier.
+After editing the documentation, [format the Markdown files](#formatting) with rumdl.
 
 ## [Development code signing on macOS](#development-code-signing-on-macos)
 
