@@ -81,8 +81,8 @@
 <script type="application/ld+json">
     {
         
-        "datePublished": "2026-12-05 02:44:20Z",
-        "dateModified": "2026-12-05 02:44:20Z",
+        "datePublished": "2026-12-07 20:56:47Z",
+        "dateModified": "2026-12-07 20:56:47Z",
         
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -1812,7 +1812,7 @@
 
 
 <h1 id="django"><a class="toclink" href="#django">Django</a></h1>
-<p>ty has built-in support for type inference of Django models when the <code>django-types</code> stub package is installed.</p>
+<p>ty has built-in support for type inference of Django models when the <code>django-stubs</code> stub package is installed.</p>
 <h2 id="features"><a class="toclink" href="#features">Features</a></h2>
 <p>ty infers attribute types from Django model fields and recognizes attributes and methods
 that Django generates.</p>
@@ -1854,7 +1854,7 @@ that Django generates.</p>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">reveal_type</span><span class="p">(</span><span class="n">review</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>  <span class="c1"># revealed: int</span>
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">reveal_type</span><span class="p">(</span><span class="n">review</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># revealed: int</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">book</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># error: [invalid-assignment]</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">book</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">&quot;invalid&quot;</span>  <span class="c1"># error: [invalid-assignment]</span>
 </code></pre></div>
 <h3 id="generated-methods"><a class="toclink" href="#generated-methods">Generated methods</a></h3>
 <p>Django adds methods based on a field's options. ty infers their return types:</p>
@@ -1871,25 +1871,23 @@ that Django generates.</p>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">reveal_type</span><span class="p">(</span><span class="n">article</span><span class="o">.</span><span class="n">get_previous_by_published</span><span class="p">())</span>  <span class="c1"># revealed: Article</span>
 </code></pre></div>
 <h2 id="setup"><a class="toclink" href="#setup">Setup</a></h2>
-<p>Install <a href="https://github.com/sbdchd/django-types"><code>django-types</code></a> in the
+<p>Install <a href="https://github.com/typeddjango/django-stubs"><code>django-stubs</code></a> version 6.1.3 or later in the
 <a href="../../../modules/#python-environment">Python environment ty uses for your project</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>django-types
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>django-stubs
 </code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Support for the alternative <code>django-stubs</code> package is planned, but for now you must use <code>django-types</code> exclusively to avoid conflicting stub files.</p>
-</div>
 <h2 id="differences-from-runtime-behavior"><a class="toclink" href="#differences-from-runtime-behavior">Differences from runtime behavior</a></h2>
 <p>Since ty checks your use of Django models statically, its results can sometimes differ from
 Django's runtime behavior. The following sections describe notable instances of such behavior.</p>
 <h3 id="automatic-primary-keys"><a class="toclink" href="#automatic-primary-keys">Automatic primary keys</a></h3>
 <p>If you create an instance without supplying its automatic primary key, Django leaves <code>id</code> and
-<code>pk</code> as <code>None</code> until the first save. ty gives these attributes type <code>int</code> throughout. For more
-details, see <a href="https://docs.djangoproject.com/en/5.2/ref/models/instances/#auto-incrementing-primary-keys">Django's guide to automatic primary keys</a>.</p>
+<code>pk</code> as <code>None</code> until the first save. You can also assign <code>None</code> to either attribute to clear the
+key before saving a copy of the instance. ty accepts these assignments but always infers <code>int</code>
+when you read either attribute. For more details, see
+<a href="https://docs.djangoproject.com/en/5.2/ref/models/instances/#auto-incrementing-primary-keys">Django's guide to automatic primary keys</a>.</p>
 <h3 id="assignments"><a class="toclink" href="#assignments">Assignments</a></h3>
 <p>Django accepts <code>book.title = 3</code> and converts the value to a string when saving it to the database.
-The attribute on the instance remains an integer. ty reports an incompatible assignment because
-it checks the value against the field's type.</p>
+The attribute on the instance remains an integer until you reload it from the database. ty accepts
+the assignment and infers <code>str</code> for <code>book.title</code> throughout.</p>
 <h2 id="known-limitations"><a class="toclink" href="#known-limitations">Known limitations</a></h2>
 <ul>
 <li>
@@ -1932,7 +1930,7 @@ it checks the value against the field's type.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 02:44:20 UTC">December 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 20:56:47 UTC">December 7, 2026</span>
   </span>
 
     
