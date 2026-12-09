@@ -809,19 +809,17 @@ Debian snapshots selected for each target:</p>
 </ul>
 <p>The selected toolchain is used to build Python's dependencies (OpenSSL,
 ncurses, libedit, SQLite, etc.). Finally, Python itself is built.</p>
-<p>Python is built in such a way that extensions are statically linked
-against their dependencies. For example, instead of the <code>sqlite3</code> Python
-extension having a run-time dependency against <code>libsqlite3.so</code>, the
-SQLite symbols are statically inlined into the Python extension object
-file. Extension modules are statically linked into <code>python</code> rather than
-provided as shared extensions in the <code>lib-dynload</code> directory.</p>
-<p><code>_dbm</code> and <code>_tkinter</code> are handled differently. On dynamically linked
-Linux builds, <code>_dbm</code> is provided as a shared extension with Berkeley DB
-statically linked. This allows the module to be easily removed when the
-Berkeley DB license is undesired (see the DBM section below). On macOS,
-<code>_dbm</code> instead uses the system NDBM implementation. <code>_tkinter</code> is
-also provided as a shared extension, with Tcl and Tk dynamically linked,
-on builds that support shared extensions.</p>
+<p>On Linux and macOS, the default build installs most standard-library extension
+modules as shared libraries in <code>lib-dynload</code>. CPython keeps its bootstrap
+modules built in. Fully static builds link all enabled modules into the
+interpreter.</p>
+<p>Shared extensions can still link their dependencies statically. For example,
+<code>_sqlite3</code> includes SQLite and can load without a system <code>libsqlite3</code>.</p>
+<p>On dynamically linked Linux builds, <code>_dbm</code> includes Berkeley DB. Users can
+remove the extension if they wish to avoid the Berkeley DB license (see the
+DBM section below). On macOS, <code>_dbm</code> uses the system NDBM implementation.
+On both platforms, <code>_tkinter</code> links dynamically to Tcl and Tk in builds that
+support shared extensions.</p>
 <p>From the built Python, we produce an archive containing the raw Python
 distribution (as if you had run <code>make install</code>) as well as other files
 useful for downstream consumers.</p>

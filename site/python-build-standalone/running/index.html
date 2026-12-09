@@ -992,16 +992,11 @@ package):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ zstd -d path/to/distribution.tar.zstd
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>$ tar -xvf path/to/distribution.tar
 </code></pre></div>
-<p>If you want to extract the distribution with Python, use the
-<code>zstandard</code> Python package:</p>
+<p>To extract the distribution with Python (3.14+), use the following code.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tarfile</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">zstandard</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"path/to/distribution.tar.zstd"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ifh</span><span class="p">:</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">dctx</span> <span class="o">=</span> <span class="n">zstandard</span><span class="o">.</span><span class="n">ZstdDecompressor</span><span class="p">()</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">with</span> <span class="n">dctx</span><span class="o">.</span><span class="n">stream_reader</span><span class="p">(</span><span class="n">ifh</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"r|"</span><span class="p">,</span> <span class="n">fileobj</span><span class="o">=</span><span class="n">reader</span><span class="p">)</span> <span class="k">as</span> <span class="n">tf</span><span class="p">:</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            <span class="n">tf</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="s2">"path/to/output/directory"</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"path/to/distribution.tar.zst"</span><span class="p">,</span> <span class="s2">"r:zst"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tf</span><span class="p">:</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="s2">"path/to/output/directory"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="runtime-requirements"><a class="toclink" href="#runtime-requirements">Runtime Requirements</a></h2>
 <h3 id="linux"><a class="toclink" href="#linux">Linux</a></h3>
