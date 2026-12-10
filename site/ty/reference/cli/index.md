@@ -75,13 +75,13 @@ May also be set with the `TY_CONFIG_FILE` environment variable.
 Cannot be used in combination with `--exit-zero` or `--exit-zero-on-warning`.
 ```
 
-[`--exclude`](#ty-check--exclude) *exclude* : Glob patterns for files to exclude from type checking.
+[`--exclude`](#ty-check--exclude) *exclude* : Glob patterns for files and directories to exclude from type checking.
 
 ```
-Uses gitignore-style syntax to exclude files and directories from type checking. Supports patterns like `tests/`, `*.tmp`, `**/__pycache__/**`.
+The syntax is inspired by `.gitignore`. Relative patterns start at the current working directory, so `tests/` matches `./tests/` and `**/tests/` matches at any depth. A leading `/`, as in `/tests/`, denotes an absolute path.
 ```
 
-[`--exclude-scripts`](#ty-check--exclude-scripts) : Exclude files containing PEP 723 inline script metadata unless passed explicitly. Use `--include-scripts` to disable
+[`--exclude-scripts`](#ty-check--exclude-scripts) : Exclude files containing PEP 723 inline script metadata. ty checks scripts passed explicitly on the command line unless you use `--force-exclude`. Use `--include-scripts` to disable
 
 [`--exit-zero`](#ty-check--exit-zero) : Always use exit code 0, even when there are error-level diagnostics.
 
