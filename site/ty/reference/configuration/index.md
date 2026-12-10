@@ -168,7 +168,7 @@ This setting controls when ty infers return types for functions without an expli
 
 Enabling return type inference will never override explicit return type annotations. Lambda functions are not affected by this setting and their return type will always be inferred.
 
-Return types for generator functions and asynchronous functions are currently not inferred, but we plan to change this soon.
+Return types for generator functions are currently not inferred, but we plan to change this soon.
 
 Functions in stubs and `if TYPE_CHECKING` blocks are never considered for return type inference.
 
@@ -743,7 +743,7 @@ This setting controls when ty infers return types for functions without an expli
 
 Enabling return type inference will never override explicit return type annotations. Lambda functions are not affected by this setting and their return type will always be inferred.
 
-Return types for generator functions and asynchronous functions are currently not inferred, but we plan to change this soon.
+Return types for generator functions are currently not inferred, but we plan to change this soon.
 
 Functions in stubs and `if TYPE_CHECKING` blocks are never considered for return type inference.
 
@@ -909,7 +909,7 @@ The project manager to use for discovering the project's workspace and Python en
 This setting is in preview and may change between ty releases.
 
 - With `"none"` (the default), ty discovers the project and Python environment itself.
-- With `"uv"`, ty uses [uv](https://docs.astral.sh/uv/) to discover the workspace root, Python environment, and dependency metadata. The environment must already be synchronized; ty does not install project dependencies. uv may update the lockfile. This requires uv 0.12.3 or newer.
+- With `"uv"`, ty uses [uv](https://docs.astral.sh/uv/) to discover the workspace root, Python environment, and dependency metadata. The environment must already be synchronized; ty does not install project dependencies. uv may update the lockfile. This requires uv 0.13.2 or newer.
 
 An explicit `TY_UV` takes precedence over this setting. If your editor marks the workspace as untrusted, ty discovers the project without running uv.
 
@@ -938,7 +938,7 @@ The project manager to use for scripts with PEP 723 inline metadata.
 This setting is in preview and may change between ty releases.
 
 - With `"none"` (the default), ty looks for imported packages in your Python environment. Install any third-party packages the script needs in that environment.
-- With `"uv"`, each script gets its own Python environment. ty uses [uv](https://docs.astral.sh/uv/) to install the script's declared dependencies there and resolves imports from that environment. This requires uv 0.12.3 or newer.
+- With `"uv"`, each script gets its own Python environment. ty uses [uv](https://docs.astral.sh/uv/) to install the script's declared dependencies there and resolves imports from that environment. This requires uv 0.13.2 or newer.
 
 If a script has an inline `[tool.ty]` table, its `project-manager.script` setting takes precedence. Otherwise, the script inherits the project's value.
 
@@ -981,7 +981,7 @@ Patterns follow a syntax similar to `.gitignore`:
 - A bracket expression matches one byte from a set or range. For example, `[abc]` matches `a`, `b`, or `c`, and `[0-9]` matches an ASCII digit. An unclosed bracket is invalid.
 - `!pattern` negates a pattern (undoes the exclusion of files that would otherwise be excluded)
 
-All paths are anchored relative to the project root (`src` only matches `<project_root>/src` and not `<project_root>/test/src`). To exclude any directory or file named `src`, use `**/src` instead.
+Relative patterns start at the project root. `src` matches only `<project_root>/src`, while `**/src` matches at any depth. A leading `/`, as in `/src`, denotes an absolute path.
 
 By default, ty excludes commonly ignored directories:
 
@@ -1038,7 +1038,9 @@ ______________________________________________________________________
 
 ### [`exclude-scripts`](#exclude-scripts)
 
-Whether to exclude files containing PEP 723 inline script metadata unless they are explicitly passed on the command line.
+Whether to exclude files containing PEP 723 inline script metadata.
+
+ty checks scripts passed explicitly on the command line unless you use `--force-exclude`.
 
 **Default value**: `false`
 
@@ -1070,7 +1072,7 @@ A list of files and directories to check. The `include` option follows a similar
 - `?` matches one UTF-8 byte except `/`. For example, `?.py` matches `a.py`, and `??.py` matches `é.py` because `é` takes two bytes.
 - A bracket expression matches one byte from a set or range. For example, `[abc]` matches `a`, `b`, or `c`, and `[0-9]` matches an ASCII digit. An unclosed bracket is invalid.
 
-All paths are anchored relative to the project root (`src` only matches `<project_root>/src` and not `<project_root>/test/src`).
+Relative patterns start at the project root. `src` matches only `<project_root>/src`, while `**/src` matches at any depth. A leading `/`, as in `/src`, denotes an absolute path.
 
 `exclude` takes precedence over `include`.
 
