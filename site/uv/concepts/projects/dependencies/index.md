@@ -607,6 +607,14 @@ gpu = [
   "torch",
 ]
 
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "gpu" },
+  ],
+]
+
 [tool.uv.sources]
 torch = [
   { index = "torch-cpu", extra = "cpu" },

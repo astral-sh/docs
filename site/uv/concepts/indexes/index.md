@@ -145,8 +145,6 @@ Before sharing the updated lockfile, check whether older clients can reach `file
 
 `uv add --default-index <mirror-url>` leaves the mirror out of `pyproject.toml`. Pass the option again on subsequent commands or keep `UV_DEFAULT_INDEX` set.
 
-If you switch back to using the mirror as an ordinary index, `uv tool upgrade` can conflict with the proxy saved in a tool's receipt. Reinstall the tool with `uv tool install --force` and its original arguments.
-
 ## [Pinning a package to an index](#pinning-a-package-to-an-index)
 
 A package can be pinned to a specific index by specifying the index in its `tool.uv.sources` entry. To pin a package to a proxied index, use the upstream index's name. For example, to ensure that `torch` is *always* installed from the `pytorch` index, add the following to your `pyproject.toml`:

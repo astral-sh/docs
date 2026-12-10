@@ -620,6 +620,12 @@ added in `0.13.13`
 
 The upstream index name or Simple API URL for a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`.
 
+### [`UV_PUBLISH_ATTESTATIONS`](#uv_publish_attestations)
+
+added in `0.13.14`
+
+Equivalent to the `--attestations` command-line argument in `uv publish`. Controls when uv generates PEP 740 publish attestations.
+
 ### [`UV_PUBLISH_CHECK_URL`](#uv_publish_check_url)
 
 added in `0.4.30`
@@ -636,7 +642,7 @@ Equivalent to the `--index` command-line argument in `uv publish`. If set, uv wi
 
 added in `0.9.12`
 
-Equivalent to the `--no-attestations` command-line argument in `uv publish`. If set, uv will skip uploading any collected attestations for the published distributions.
+Equivalent to the `--no-attestations` command-line argument in `uv publish`. If set, uv will skip generating and uploading attestations.
 
 ### [`UV_PUBLISH_PASSWORD`](#uv_publish_password)
 

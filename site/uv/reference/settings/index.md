@@ -800,6 +800,31 @@ allow-insecure-host = ["localhost:8080"]
 
 ______________________________________________________________________
 
+### \[[`attestations`](#attestations)\](#attestations)
+
+Control when to generate PEP 740 publish attestations.
+
+With the `pypi-attestations` preview feature enabled, uv signs distributions by default when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even on other indexes, or `never` to upload only attestations that already exist.
+
+Signing sends the filename and digest to Sigstore's public instance and records the signing identity and signature in its public transparency log.
+
+**Default value**: `never`
+
+**Type**: `str`
+
+**Example usage**:
+
+```
+[tool.uv]
+attestations = "always"
+```
+
+```
+attestations = "always"
+```
+
+______________________________________________________________________
+
 ### \[[`cache-dir`](#cache-dir)\](#cache-dir)
 
 Path to the cache directory.

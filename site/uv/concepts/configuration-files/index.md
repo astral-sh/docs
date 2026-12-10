@@ -56,6 +56,10 @@ uv also accepts a `--config-file` command-line argument, which accepts a path to
 
 See the [settings reference](../../reference/settings/) for an enumeration of the available settings.
 
+When uv finds an unknown key at the top level of `uv.toml` or in `[tool.uv]`, it warns and continues to use the settings it recognizes. The same applies to keys in the `pip` and `audit` tables. uv still validates the values of known settings, including fields in dependency metadata and source entries.
+
+If your project depends on a setting introduced in a newer release, use [`required-version`](../../reference/settings/#required-version) to prevent older versions of uv from running without it.
+
 ## [Environment variable files](#environment-variable-files)
 
 `uv run` can load environment variables from dotenv files (e.g., `.env`, `.env.local`, `.env.development`), powered by the [`dotenvy`](https://github.com/allan2/dotenvy) crate.
