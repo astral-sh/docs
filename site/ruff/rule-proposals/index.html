@@ -27,8 +27,10 @@
     
     
 
-<title>Proposing Lint Rules | Ruff</title>
 
+
+<title>Proposing Lint Rules | Ruff</title>
+<meta property="og:title" content="Proposing Lint Rules | Ruff" />
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
@@ -78,6 +80,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rule-proposals/" />
+
+
+<meta property="og:description" content="An extremely fast Python linter and code formatter, written in Rust." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -1031,7 +1042,7 @@ often used.</p>
 <li>"See also": if there are other similar or synergistic rules, list them</li>
 <li>"References": if there are any relevant external references to Python or other documentation, list them</li>
 </ul>
-<p>A few examples of great rule documentation include <a href="https://docs.astral.sh/ruff/rules/mutable-argument-default/"><code>mutable-argument-default</code> (<code>B006</code>)</a>,
+<p>A few examples of great rule documentation include <a href="https://docs.astral.sh/ruff/rules/mutable-parameter-default/"><code>mutable-parameter-default</code> (<code>B006</code>)</a>,
 <a href="https://docs.astral.sh/ruff/rules/quoted-annotation/"><code>quoted-annotation</code> (<code>UP037</code>)</a>, and <a href="https://docs.astral.sh/ruff/rules/used-dummy-variable/"><code>used-dummy-variable</code> (<code>RUF052</code>)</a>.</p>
 </li>
 <li>
@@ -1118,7 +1129,7 @@ detecting code that is incorrect, the options narrow to <code>correctness</code>
 <code>correctness</code> category typically cause immediate issues like syntax or runtime errors, or silently
 do something the user didn't intend. Similarly, <code>suspicious</code> lints flag the same kind of code, but
 in cases where Ruff can't be sure what the user intended. A perfect example of a <code>suspicious</code> rule
-is <code>mutable-argument-default</code> (<code>B006</code>). This classic footgun is almost always a mistake, but in some
+is <code>mutable-parameter-default</code> (<code>B006</code>). This classic footgun is almost always a mistake, but in some
 cases, it may be intentional, in which case a <code>noqa</code> or <code>ruff: ignore</code> comment should be used. Such
 suppression comments should essentially never be reasonable for a <code>correctness</code> lint but are fine
 for <code>suspicious</code> lints. The <code>suspicious</code> category also includes deprecations, which aren't incorrect

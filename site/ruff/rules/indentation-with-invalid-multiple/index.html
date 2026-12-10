@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Checks for indentation with a non-multiple of 4 spaces.">
+        <meta name="description" content="Checks for indentation with a non-multiple of the [`indent-width`][indent-width] setting">
       
       
         <meta name="author" content="charliermarsh">
@@ -25,8 +25,10 @@
     
     
 
-<title>indentation-with-invalid-multiple (E111) | Ruff</title>
 
+
+<title>indentation-with-invalid-multiple (E111) | Ruff</title>
+<meta property="og:title" content="indentation-with-invalid-multiple (E111) | Ruff" />
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -76,6 +78,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rules/indentation-with-invalid-multiple/" />
+
+
+<meta property="og:description" content="Checks for indentation with a non-multiple of the [`indent-width`][indent-width] setting" />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -921,12 +932,13 @@
 Preview (since <a href="https://github.com/astral-sh/ruff/releases/tag/v0.0.269">v0.0.269</a>) ·
 Category: <a href="../?category=formatting">formatting</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27indentation-with-invalid-multiple%27%20OR%20E111)" target="_blank">Related issues</a> ·
-<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpycodestyle%2Frules%2Flogical_lines%2Findentation.rs#L41" target="_blank">View source</a>
+<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpycodestyle%2Frules%2Flogical_lines%2Findentation.rs#L39" target="_blank">View source</a>
 </small></p>
 <p>Derived from the <strong><a href="../#pycodestyle-e-w">pycodestyle</a></strong> linter.</p>
 <p>This rule is unstable and in <a href="../../preview/">preview</a>. The <code>--preview</code> flag is required for use.</p>
 <h2 id="what-it-does"><a class="toclink" href="#what-it-does">What it does</a></h2>
-<p>Checks for indentation with a non-multiple of 4 spaces.</p>
+<p>Checks for indentation with a non-multiple of the <a href="../../settings/#indent-width"><code>indent-width</code></a> setting
+(4 by default).</p>
 <h2 id="why-is-this-bad"><a class="toclink" href="#why-is-this-bad">Why is this bad?</a></h2>
 <p>According to <a href="https://peps.python.org/pep-0008/#indentation">PEP 8</a>, 4 spaces per indentation level should be preferred.</p>
 <h2 id="example"><a class="toclink" href="#example">Example</a></h2>
@@ -940,8 +952,6 @@ Category: <a href="../?category=formatting">formatting</a> ·
 <h2 id="formatter-compatibility"><a class="toclink" href="#formatter-compatibility">Formatter compatibility</a></h2>
 <p>We recommend against using this rule alongside the <a href="https://docs.astral.sh/ruff/formatter/">formatter</a>. The
 formatter enforces consistent indentation, making the rule redundant.</p>
-<p>The rule is also incompatible with the <a href="https://docs.astral.sh/ruff/formatter/">formatter</a> when using
-<code>indent-width</code> with a value other than <code>4</code>.</p>
 <h2 id="options"><a class="toclink" href="#options">Options</a></h2>
 <ul>
 <li><a href="../../settings/#indent-width"><code>indent-width</code></a></li>

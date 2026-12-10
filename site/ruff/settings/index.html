@@ -29,8 +29,10 @@
     
     
 
-<title>Settings | Ruff</title>
 
+
+<title>Settings | Ruff</title>
+<meta property="og:title" content="Settings | Ruff" />
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
@@ -80,6 +82,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/settings/" />
+
+
+<meta property="og:description" content="An extremely fast Python linter and code formatter, written in Rust." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -5664,7 +5675,7 @@ specified by <a href="#lint_flake8-bandit_hardcoded-tmp-directory"><code>hardcod
 <h4 id="lint_flake8-bugbear_extend-immutable-calls"><a class="toclink" href="#lint_flake8-bugbear_extend-immutable-calls"><a href="#lint_flake8-bugbear_extend-immutable-calls"><code>extend-immutable-calls</code></a></a></h4>
 <p><span id="extend-immutable-calls"></span></p>
 <p>Additional callable functions to consider "immutable" when evaluating, e.g., the
-<code>function-call-in-default-argument</code> rule (<code>B008</code>) or <code>function-call-in-dataclass-defaults</code>
+<code>function-call-in-parameter-default</code> rule (<code>B008</code>) or <code>function-call-in-dataclass-field-default</code>
 rule (<code>RUF009</code>).</p>
 <p>Expects to receive a list of fully-qualified names (e.g., <code>fastapi.Query</code>, rather than
 <code>Query</code>).</p>
@@ -8014,47 +8025,47 @@ documentation for every function parameter:</p>
 <a id="__codelineno-353-11" name="__codelineno-353-11" href="#__codelineno-353-11"></a><span class="n">convention</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;google&quot;</span>
 </code></pre></div>
 <p>The PEP 257 convention includes all <code>D</code> errors apart from:
-<a href="../rules/incorrect-blank-line-before-class/"><code>D203</code></a>,
-<a href="../rules/multi-line-summary-first-line/"><code>D212</code></a>,
-<a href="../rules/multi-line-summary-second-line/"><code>D213</code></a>,
-<a href="../rules/overindented-section/"><code>D214</code></a>,
-<a href="../rules/overindented-section-underline/"><code>D215</code></a>,
+<a href="../rules/incorrect-blank-line-before-class-docstring/"><code>D203</code></a>,
+<a href="../rules/multiline-docstring-summary-on-separate-line/"><code>D212</code></a>,
+<a href="../rules/multiline-docstring-summary-on-first-line/"><code>D213</code></a>,
+<a href="../rules/over-indented-docstring-section/"><code>D214</code></a>,
+<a href="../rules/over-indented-docstring-section-underline/"><code>D215</code></a>,
 <a href="../rules/docstring-starts-with-this/"><code>D404</code></a>,
-<a href="../rules/non-capitalized-section-name/"><code>D405</code></a>,
-<a href="../rules/missing-new-line-after-section-name/"><code>D406</code></a>,
-<a href="../rules/missing-dashed-underline-after-section/"><code>D407</code></a>,
-<a href="../rules/missing-section-underline-after-name/"><code>D408</code></a>,
-<a href="../rules/mismatched-section-underline-length/"><code>D409</code></a>,
-<a href="../rules/no-blank-line-after-section/"><code>D410</code></a>,
-<a href="../rules/no-blank-line-before-section/"><code>D411</code></a>,
-<a href="../rules/missing-blank-line-after-last-section/"><code>D413</code></a>,
-<a href="../rules/missing-terminal-punctuation/"><code>D415</code></a>,
-<a href="../rules/missing-section-name-colon/"><code>D416</code></a>,
-<a href="../rules/undocumented-param/"><code>D417</code></a>, and
-<a href="../rules/incorrect-section-order/"><code>D420</code></a>.</p>
+<a href="../rules/incorrectly-capitalized-docstring-section-name/"><code>D405</code></a>,
+<a href="../rules/missing-newline-after-docstring-section-name/"><code>D406</code></a>,
+<a href="../rules/missing-docstring-section-underline/"><code>D407</code></a>,
+<a href="../rules/blank-line-before-docstring-section-underline/"><code>D408</code></a>,
+<a href="../rules/incorrect-docstring-section-underline-length/"><code>D409</code></a>,
+<a href="../rules/missing-blank-line-after-docstring-section/"><code>D410</code></a>,
+<a href="../rules/missing-blank-line-before-docstring-section/"><code>D411</code></a>,
+<a href="../rules/missing-blank-line-after-last-docstring-section/"><code>D413</code></a>,
+<a href="../rules/docstring-summary-without-terminal-punctuation/"><code>D415</code></a>,
+<a href="../rules/docstring-section-name-without-colon/"><code>D416</code></a>,
+<a href="../rules/undocumented-parameter/"><code>D417</code></a>, and
+<a href="../rules/incorrect-docstring-section-order/"><code>D420</code></a>.</p>
 <p>The NumPy convention includes all <code>D</code> errors apart from:
 <a href="../rules/undocumented-public-init/"><code>D107</code></a>,
-<a href="../rules/incorrect-blank-line-before-class/"><code>D203</code></a>,
-<a href="../rules/multi-line-summary-first-line/"><code>D212</code></a>,
-<a href="../rules/multi-line-summary-second-line/"><code>D213</code></a>,
+<a href="../rules/incorrect-blank-line-before-class-docstring/"><code>D203</code></a>,
+<a href="../rules/multiline-docstring-summary-on-separate-line/"><code>D212</code></a>,
+<a href="../rules/multiline-docstring-summary-on-first-line/"><code>D213</code></a>,
 <a href="../rules/signature-in-docstring/"><code>D402</code></a>,
-<a href="../rules/missing-blank-line-after-last-section/"><code>D413</code></a>,
-<a href="../rules/missing-terminal-punctuation/"><code>D415</code></a>,
-<a href="../rules/missing-section-name-colon/"><code>D416</code></a>, and
-<a href="../rules/undocumented-param/"><code>D417</code></a>.</p>
+<a href="../rules/missing-blank-line-after-last-docstring-section/"><code>D413</code></a>,
+<a href="../rules/docstring-summary-without-terminal-punctuation/"><code>D415</code></a>,
+<a href="../rules/docstring-section-name-without-colon/"><code>D416</code></a>, and
+<a href="../rules/undocumented-parameter/"><code>D417</code></a>.</p>
 <p>The Google convention includes all <code>D</code> errors apart from:
-<a href="../rules/incorrect-blank-line-before-class/"><code>D203</code></a>,
-<a href="../rules/incorrect-blank-line-after-class/"><code>D204</code></a>,
-<a href="../rules/multi-line-summary-second-line/"><code>D213</code></a>,
-<a href="../rules/overindented-section-underline/"><code>D215</code></a>,
-<a href="../rules/missing-trailing-period/"><code>D400</code></a>,
-<a href="../rules/non-imperative-mood/"><code>D401</code></a>,
+<a href="../rules/incorrect-blank-line-before-class-docstring/"><code>D203</code></a>,
+<a href="../rules/incorrect-blank-line-after-class-docstring/"><code>D204</code></a>,
+<a href="../rules/multiline-docstring-summary-on-first-line/"><code>D213</code></a>,
+<a href="../rules/over-indented-docstring-section-underline/"><code>D215</code></a>,
+<a href="../rules/docstring-summary-without-period/"><code>D400</code></a>,
+<a href="../rules/non-imperative-docstring-summary/"><code>D401</code></a>,
 <a href="../rules/docstring-starts-with-this/"><code>D404</code></a>,
-<a href="../rules/missing-new-line-after-section-name/"><code>D406</code></a>,
-<a href="../rules/missing-dashed-underline-after-section/"><code>D407</code></a>,
-<a href="../rules/missing-section-underline-after-name/"><code>D408</code></a>,
-<a href="../rules/mismatched-section-underline-length/"><code>D409</code></a>, and
-<a href="../rules/missing-blank-line-after-last-section/"><code>D413</code></a>.</p>
+<a href="../rules/missing-newline-after-docstring-section-name/"><code>D406</code></a>,
+<a href="../rules/missing-docstring-section-underline/"><code>D407</code></a>,
+<a href="../rules/blank-line-before-docstring-section-underline/"><code>D408</code></a>,
+<a href="../rules/incorrect-docstring-section-underline-length/"><code>D409</code></a>, and
+<a href="../rules/missing-blank-line-after-last-docstring-section/"><code>D413</code></a>.</p>
 <p>For more information see the <a href="../faq/#does-ruff-support-numpy-or-google-style-docstrings">FAQ</a> entry.</p>
 <p>To enable an additional rule that's excluded from the convention,
 select the desired rule via its fully qualified rule code (e.g.,

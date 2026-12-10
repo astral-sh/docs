@@ -197,7 +197,7 @@ would select all `suspicious` rules, except for the `UP` rules in that category.
 
 This section is intended to help you choose which categories you want to enable, based on the rules and linter groups you have selected and on the types of issues you want to catch.
 
-We expect virtually all projects to want the `correctness` rules enabled. The lints in this category include syntax errors that are not yet mapped to `invalid-syntax` diagnostics and other problems that cause immediate runtime errors. From there, `suspicious` is likely to be the next most helpful category. It includes rules that flag deprecated code, as well as classic footguns like `mutable-argument-default` (`B006`) that are almost always wrong but may be intentional in some cases. We tried to be conservative with the rules in `correctness`, so many rules like this that are only *usually* accurate are found in `suspicious` instead. In general, you should feel comfortable using a `ruff: ignore` comment on diagnostics from the `suspicious` or lower categories but think twice (or share feedback!) about suppressing a `correctness` lint.
+We expect virtually all projects to want the `correctness` rules enabled. The lints in this category include syntax errors that are not yet mapped to `invalid-syntax` diagnostics and other problems that cause immediate runtime errors. From there, `suspicious` is likely to be the next most helpful category. It includes rules that flag deprecated code, as well as classic footguns like `mutable-parameter-default` (`B006`) that are almost always wrong but may be intentional in some cases. We tried to be conservative with the rules in `correctness`, so many rules like this that are only *usually* accurate are found in `suspicious` instead. In general, you should feel comfortable using a `ruff: ignore` comment on diagnostics from the `suspicious` or lower categories but think twice (or share feedback!) about suppressing a `correctness` lint.
 
 The rules in the `complexity`, `performance`, and `style` categories are all stylistic, but we feel that these rules represent widely-accepted styles in the Python community. As demonstrated by their inclusion in the defaults, we expect most projects to want these rules enabled. Again, even if you enable these categories, you should feel comfortable ignoring certain rules project-wide or inline with suppression comments.
 
@@ -504,7 +504,7 @@ The file-level suppression comment specification is as follows:
 
 ### [Detecting unused suppressions](#detecting-unused-suppressions)
 
-Ruff implements a special rule, [`unused-noqa`](https://docs.astral.sh/ruff/rules/unused-noqa/), under the `RUF100` code, to enforce that your suppressions are "valid", in that the violations they *say* they ignore are actually being triggered and suppressed. To flag unused suppression comments, run Ruff with `--extend-select RUF100`, like so:
+Ruff implements a special rule, [`unused-suppression-comment`](https://docs.astral.sh/ruff/rules/unused-suppression-comment/), under the `RUF100` code, to enforce that your suppressions are "valid", in that the violations they *say* they ignore are actually being triggered and suppressed. To flag unused suppression comments, run Ruff with `--extend-select RUF100`, like so:
 
 ```
 $ ruff check /path/to/file.py --extend-select RUF100
