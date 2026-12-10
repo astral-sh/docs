@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Checks Ruff configuration files for redirected rule names, codes, and prefixes.">
+        <meta name="description" content="Checks Ruff configuration files and inline script metadata for redirected rule names, codes,">
       
       
         <meta name="author" content="charliermarsh">
@@ -25,8 +25,10 @@
     
     
 
-<title>renamed-rule (RUF202) | Ruff</title>
 
+
+<title>renamed-rule (RUF202) | Ruff</title>
+<meta property="og:title" content="renamed-rule (RUF202) | Ruff" />
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -76,6 +78,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rules/renamed-rule/" />
+
+
+<meta property="og:description" content="Checks Ruff configuration files and inline script metadata for redirected rule names, codes," />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -921,12 +932,13 @@
 Preview (since <a href="https://github.com/astral-sh/ruff/releases/tag/0.17.5">0.17.5</a>) ·
 Category: <a href="../?category=suspicious">suspicious</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27renamed-rule%27%20OR%20RUF202)" target="_blank">Related issues</a> ·
-<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fruff%2Frules%2Frenamed_rule.rs#L32" target="_blank">View source</a>
+<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fruff%2Frules%2Frenamed_rule.rs#L33" target="_blank">View source</a>
 </small></p>
 <p>Fix is always available.</p>
 <p>This rule is unstable and in <a href="../../preview/">preview</a>. The <code>--preview</code> flag is required for use.</p>
 <h2 id="what-it-does"><a class="toclink" href="#what-it-does">What it does</a></h2>
-<p>Checks Ruff configuration files for redirected rule names, codes, and prefixes.</p>
+<p>Checks Ruff configuration files and inline script metadata for redirected rule names, codes,
+and prefixes.</p>
 <h2 id="why-is-this-bad"><a class="toclink" href="#why-is-this-bad">Why is this bad?</a></h2>
 <p>A redirected selector still selects the same rules as its replacement. Using the current
 selector makes it easier to find those rules in Ruff's documentation.</p>

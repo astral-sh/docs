@@ -25,8 +25,10 @@
     
     
 
-<title>implicit-cwd (FURB177) | Ruff</title>
 
+
+<title>implicit-cwd (FURB177) | Ruff</title>
+<meta property="og:title" content="implicit-cwd (FURB177) | Ruff" />
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -76,6 +78,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rules/implicit-cwd/" />
+
+
+<meta property="og:description" content="Checks for current-directory lookups using `Path().resolve()`." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -921,7 +932,7 @@
 Added in <a href="https://github.com/astral-sh/ruff/releases/tag/0.5.0">0.5.0</a> ·
 Category: <a href="../?category=complexity">complexity</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27implicit-cwd%27%20OR%20FURB177)" target="_blank">Related issues</a> ·
-<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Frefurb%2Frules%2Fimplicit_cwd.rs#L32" target="_blank">View source</a>
+<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Frefurb%2Frules%2Fimplicit_cwd.rs#L39" target="_blank">View source</a>
 </small></p>
 <p>Derived from the <strong><a href="../#refurb-furb">refurb</a></strong> linter.</p>
 <p>Fix is sometimes available.</p>
@@ -940,6 +951,12 @@ Category: <a href="../?category=complexity">complexity</a> ·
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
 </code></pre></div>
+<h2 id="fix-safety"><a class="toclink" href="#fix-safety">Fix safety</a></h2>
+<p>This rule's fix is always marked as unsafe because <code>Path().resolve()</code> and
+<code>Path.cwd()</code> are not always equivalent. <code>Path().resolve()</code> resolves
+symbolic links (which can produce a different path on some platforms, such
+as Windows), and replacing the call also drops any comments or ignored
+keyword arguments passed to <code>Path()</code>.</p>
 <h2 id="references"><a class="toclink" href="#references">References</a></h2>
 <ul>
 <li><a href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.cwd">Python documentation: <code>Path.cwd</code></a></li>

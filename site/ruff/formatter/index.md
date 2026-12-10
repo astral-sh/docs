@@ -241,20 +241,6 @@ extension = {mdx="markdown", qmd="markdown"}
 
 ```
 
-If you run Ruff via [`ruff-pre-commit`](https://github.com/astral-sh/ruff-pre-commit), Markdown
-support needs to be explicitly included by adding it to `types_or`:
-
-.pre-commit-config.yaml
-
-```
-
-repos:
-
-- repo: https://github.com/astral-sh/ruff-pre-commit rev: v0.17.6 hooks:
-  - id: ruff-format types_or: [python, pyi, jupyter, markdown]
-
-```
-
 To *disable* formatting of Markdown files, add them to
 [`extend-exclude`](../settings/#extend-exclude) in your project settings:
 
@@ -365,16 +351,16 @@ When using Ruff as a formatter, we recommend avoiding the following lint rules:
 - [`indentation-with-invalid-multiple`](../rules/indentation-with-invalid-multiple/) (`E111`)
 - [`indentation-with-invalid-multiple-comment`](../rules/indentation-with-invalid-multiple-comment/) (`E114`)
 - [`over-indented`](../rules/over-indented/) (`E117`)
-- [`incorrect-blank-line-before-class`](../rules/incorrect-blank-line-before-class/) (`D203`)
+- [`incorrect-blank-line-before-class-docstring`](../rules/incorrect-blank-line-before-class-docstring/) (`D203`)
 - [`docstring-tab-indentation`](../rules/docstring-tab-indentation/) (`D206`)
-- [`triple-single-quotes`](../rules/triple-single-quotes/) (`D300`)
+- [`unconventional-docstring-quotes`](../rules/unconventional-docstring-quotes/) (`D300`)
 - [`bad-quotes-inline-string`](../rules/bad-quotes-inline-string/) (`Q000`)
 - [`bad-quotes-multiline-string`](../rules/bad-quotes-multiline-string/) (`Q001`)
 - [`bad-quotes-docstring`](../rules/bad-quotes-docstring/) (`Q002`)
 - [`avoidable-escaped-quote`](../rules/avoidable-escaped-quote/) (`Q003`)
 - [`unnecessary-escaped-quote`](../rules/unnecessary-escaped-quote/) (`Q004`)
 - [`missing-trailing-comma`](../rules/missing-trailing-comma/) (`COM812`)
-- [`prohibited-trailing-comma`](../rules/prohibited-trailing-comma/) (`COM819`)
+- [`unnecessary-trailing-comma`](../rules/unnecessary-trailing-comma/) (`COM819`)
 - [`multi-line-implicit-string-concatenation`](../rules/multi-line-implicit-string-concatenation/) (`ISC002`) if used without `ISC001` and `flake8-implicit-str-concat.allow-multiline = false`
 
 While the [`line-too-long`](../rules/line-too-long/) (`E501`) rule *can* be used alongside the

@@ -29,8 +29,10 @@
     
     
 
-<title>The Ruff Linter | Ruff</title>
 
+
+<title>The Ruff Linter | Ruff</title>
+<meta property="og:title" content="The Ruff Linter | Ruff" />
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
@@ -80,6 +82,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/linter/" />
+
+
+<meta property="og:description" content="An extremely fast Python linter and code formatter, written in Rust." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -1432,7 +1443,7 @@ and linter groups you have selected and on the types of issues you want to catch
 include syntax errors that are not yet mapped to <code>invalid-syntax</code> diagnostics and other problems
 that cause immediate runtime errors. From there, <code>suspicious</code> is likely to be the next most helpful
 category. It includes rules that flag deprecated code, as well as classic footguns like
-<code>mutable-argument-default</code> (<code>B006</code>) that are almost always wrong but may be intentional in some
+<code>mutable-parameter-default</code> (<code>B006</code>) that are almost always wrong but may be intentional in some
 cases. We tried to be conservative with the rules in <code>correctness</code>, so many rules like this that are
 only <em>usually</em> accurate are found in <code>suspicious</code> instead. In general, you should feel comfortable
 using a <code>ruff: ignore</code> comment on diagnostics from the <code>suspicious</code> or lower categories but think
@@ -1755,7 +1766,7 @@ line, at global module scope, and preferably near the top of the file:</p>
   after the last rule name.</li>
 </ul>
 <h3 id="detecting-unused-suppressions"><a class="toclink" href="#detecting-unused-suppressions">Detecting unused suppressions</a></h3>
-<p>Ruff implements a special rule, <a href="https://docs.astral.sh/ruff/rules/unused-noqa/"><code>unused-noqa</code></a>,
+<p>Ruff implements a special rule, <a href="https://docs.astral.sh/ruff/rules/unused-suppression-comment/"><code>unused-suppression-comment</code></a>,
 under the <code>RUF100</code> code, to enforce that your suppressions are "valid", in that the violations
 they <em>say</em> they ignore are actually being triggered and suppressed. To flag
 unused suppression comments, run Ruff with <code>--extend-select RUF100</code>, like so:</p>

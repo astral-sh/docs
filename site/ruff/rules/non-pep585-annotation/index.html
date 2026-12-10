@@ -25,8 +25,10 @@
     
     
 
-<title>non-pep585-annotation (UP006) | Ruff</title>
 
+
+<title>non-pep585-annotation (UP006) | Ruff</title>
+<meta property="og:title" content="non-pep585-annotation (UP006) | Ruff" />
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -76,6 +78,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rules/non-pep585-annotation/" />
+
+
+<meta property="og:description" content="Checks for the use of generics that can be replaced with standard library" />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -952,9 +963,9 @@ by setting <a href="../../settings/#lint_pyupgrade_keep-runtime-typing"><code>li
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">foo</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 </code></pre></div>
 <h2 id="fix-safety"><a class="toclink" href="#fix-safety">Fix safety</a></h2>
-<p>This rule's fix is marked as unsafe, as it may lead to runtime errors when
-alongside libraries that rely on runtime type annotations, like Pydantic,
-on Python versions prior to Python 3.9.</p>
+<p>This rule's fix is marked as unsafe on Python versions prior to Python 3.9,
+as the newer syntax may lead to runtime errors in libraries that rely on
+runtime type annotations, like Pydantic.</p>
 <p>In <a href="https://docs.astral.sh/ruff/preview/">preview</a>, this rule can also add its own <code>__future__</code> import on Python
 3.9 and earlier, if the <a href="../../settings/#lint_future-annotations"><code>lint.future-annotations</code></a> setting is enabled. This
 also makes the fix unsafe.</p>

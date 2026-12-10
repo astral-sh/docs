@@ -25,8 +25,10 @@
     
     
 
-<title>eval (PGH001) | Ruff</title>
 
+
+<title>eval (S307) | Ruff</title>
+<meta property="og:title" content="eval (S307) | Ruff" />
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -76,6 +78,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/rules/eval/" />
+
+
+<meta property="og:description" content="Checks for uses of the builtin `eval()` function." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -104,7 +115,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#eval-pgh001" class="md-skip">
+        <a href="#eval-s307" class="md-skip">
           Skip to content
         </a>
       
@@ -139,7 +150,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              eval (PGH001)
+              eval (S307)
             
           </span>
         </div>
@@ -916,34 +927,34 @@
   
 
 
-<h1 id="eval-pgh001"><a class="toclink" href="#eval-pgh001">eval (PGH001)</a></h1>
+<h1 id="eval-s307"><a class="toclink" href="#eval-s307">eval (S307)</a></h1>
 <p><small>
-Removed (since <a href="https://github.com/astral-sh/ruff/releases/tag/v0.2.0">v0.2.0</a>) ·
+Added in <a href="https://github.com/astral-sh/ruff/releases/tag/v0.0.258">v0.0.258</a> ·
 Category: <a href="../?category=security">security</a> ·
-<a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27eval%27%20OR%20PGH001)" target="_blank">Related issues</a> ·
-<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpygrep_hooks%2Frules%2Fno_eval.rs#L34" target="_blank">View source</a>
+<a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27eval%27%20OR%20S307)" target="_blank">Related issues</a> ·
+<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fflake8_bandit%2Frules%2Fsuspicious_function_call.rs#L338" target="_blank">View source</a>
 </small></p>
-<p>Derived from the <strong><a href="../#pygrep-hooks-pgh">pygrep-hooks</a></strong> linter.</p>
-<p><strong>Warning: This rule has been removed and its documentation is only available for historical reasons.</strong></p>
-<h2 id="removed"><a class="toclink" href="#removed">Removed</a></h2>
-<p>This rule is identical to <a href="https://docs.astral.sh/ruff/rules/suspicious-eval-usage/">S307</a> which should be used instead.</p>
+<p>Derived from the <strong><a href="../#flake8-bandit-s">flake8-bandit</a></strong> linter.</p>
 <h2 id="what-it-does"><a class="toclink" href="#what-it-does">What it does</a></h2>
 <p>Checks for uses of the builtin <code>eval()</code> function.</p>
 <h2 id="why-is-this-bad"><a class="toclink" href="#why-is-this-bad">Why is this bad?</a></h2>
 <p>The <code>eval()</code> function is insecure as it enables arbitrary code execution.</p>
+<p>If you need to evaluate an expression from a string, consider using
+<code>ast.literal_eval()</code> instead, which will raise an exception if the
+expression is not a valid Python literal.</p>
+<p>In <a href="https://docs.astral.sh/ruff/preview/">preview</a>, this rule will also flag references to <code>eval</code>.</p>
 <h2 id="example"><a class="toclink" href="#example">Example</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">x</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a number: &quot;</span><span class="p">))</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">...</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">x</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a number: &quot;</span><span class="p">))</span>
 </code></pre></div>
 <p>Use instead:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">x</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a number: &quot;</span><span class="p">)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="o">...</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ast</span><span class="w"> </span><span class="kn">import</span> <span class="n">literal_eval</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">literal_eval</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a number: &quot;</span><span class="p">))</span>
 </code></pre></div>
 <h2 id="references"><a class="toclink" href="#references">References</a></h2>
 <ul>
 <li><a href="https://docs.python.org/3/library/functions.html#eval">Python documentation: <code>eval</code></a></li>
+<li><a href="https://docs.python.org/3/library/ast.html#ast.literal_eval">Python documentation: <code>literal_eval</code></a></li>
 <li><a href="https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html"><em>Eval really is dangerous</em> by Ned Batchelder</a></li>
 </ul>
 

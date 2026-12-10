@@ -29,8 +29,10 @@
     
     
 
-<title>Default Rules | Ruff</title>
 
+
+<title>Default Rules | Ruff</title>
+<meta property="og:title" content="Default Rules | Ruff" />
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
@@ -80,6 +82,15 @@
 <meta name="msapplication-TileColor" content="#d7ff64"/>
 <meta name="theme-color" content="#ffffff"/>
 <meta name="robots" content="index,follow"/>
+<meta property="og:type" content="website" />
+
+<meta property="og:url" content="https://docs.astral.sh/ruff/default-rules/" />
+
+
+<meta property="og:description" content="An extremely fast Python linter and code formatter, written in Rust." />
+<meta property="og:image" content="https://docs.astral.sh/ruff/assets/Ruff.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@astral_sh" />
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -2192,7 +2203,7 @@
 <h2 id="flake8-async-async"><a class="toclink" href="#flake8-async-async">flake8-async (ASYNC)</a></h2>
 <ul>
 <li><a href="../rules/cancel-scope-no-checkpoint/"><code>cancel-scope-no-checkpoint</code></a> (<code>ASYNC100</code>)</li>
-<li><a href="../rules/trio-sync-call/"><code>trio-sync-call</code></a> (<code>ASYNC105</code>)</li>
+<li><a href="../rules/trio-call-not-awaited/"><code>trio-call-not-awaited</code></a> (<code>ASYNC105</code>)</li>
 <li><a href="../rules/async-zero-sleep/"><code>async-zero-sleep</code></a> (<code>ASYNC115</code>)</li>
 <li><a href="../rules/long-sleep-not-forever/"><code>long-sleep-not-forever</code></a> (<code>ASYNC116</code>)</li>
 <li><a href="../rules/blocking-http-call-in-async-function/"><code>blocking-http-call-in-async-function</code></a> (<code>ASYNC210</code>)</li>
@@ -2204,30 +2215,30 @@
 </ul>
 <h2 id="flake8-bandit-s"><a class="toclink" href="#flake8-bandit-s">flake8-bandit (S)</a></h2>
 <ul>
-<li><a href="../rules/exec-builtin/"><code>exec-builtin</code></a> (<code>S102</code>)</li>
+<li><a href="../rules/exec/"><code>exec</code></a> (<code>S102</code>)</li>
 <li><a href="../rules/try-except-pass/"><code>try-except-pass</code></a> (<code>S110</code>)</li>
 <li><a href="../rules/try-except-continue/"><code>try-except-continue</code></a> (<code>S112</code>)</li>
 </ul>
 <h2 id="flake8-blind-except-ble"><a class="toclink" href="#flake8-blind-except-ble">flake8-blind-except (BLE)</a></h2>
 <ul>
-<li><a href="../rules/blind-except/"><code>blind-except</code></a> (<code>BLE001</code>)</li>
+<li><a href="../rules/catch-exception-or-base-exception/"><code>catch-exception-or-base-exception</code></a> (<code>BLE001</code>)</li>
 </ul>
 <h2 id="flake8-bugbear-b"><a class="toclink" href="#flake8-bugbear-b">flake8-bugbear (B)</a></h2>
 <ul>
 <li><a href="../rules/unary-prefix-increment-decrement/"><code>unary-prefix-increment-decrement</code></a> (<code>B002</code>)</li>
 <li><a href="../rules/assignment-to-os-environ/"><code>assignment-to-os-environ</code></a> (<code>B003</code>)</li>
 <li><a href="../rules/unreliable-callable-check/"><code>unreliable-callable-check</code></a> (<code>B004</code>)</li>
-<li><a href="../rules/strip-with-multi-characters/"><code>strip-with-multi-characters</code></a> (<code>B005</code>)</li>
-<li><a href="../rules/mutable-argument-default/"><code>mutable-argument-default</code></a> (<code>B006</code>)</li>
-<li><a href="../rules/function-call-in-default-argument/"><code>function-call-in-default-argument</code></a> (<code>B008</code>)</li>
-<li><a href="../rules/get-attr-with-constant/"><code>get-attr-with-constant</code></a> (<code>B009</code>)</li>
-<li><a href="../rules/set-attr-with-constant/"><code>set-attr-with-constant</code></a> (<code>B010</code>)</li>
+<li><a href="../rules/strip-with-duplicate-characters/"><code>strip-with-duplicate-characters</code></a> (<code>B005</code>)</li>
+<li><a href="../rules/mutable-parameter-default/"><code>mutable-parameter-default</code></a> (<code>B006</code>)</li>
+<li><a href="../rules/function-call-in-parameter-default/"><code>function-call-in-parameter-default</code></a> (<code>B008</code>)</li>
+<li><a href="../rules/getattr-with-constant/"><code>getattr-with-constant</code></a> (<code>B009</code>)</li>
+<li><a href="../rules/setattr-with-constant/"><code>setattr-with-constant</code></a> (<code>B010</code>)</li>
 <li><a href="../rules/jump-statement-in-finally/"><code>jump-statement-in-finally</code></a> (<code>B012</code>)</li>
 <li><a href="../rules/redundant-tuple-in-exception-handler/"><code>redundant-tuple-in-exception-handler</code></a> (<code>B013</code>)</li>
 <li><a href="../rules/duplicate-handler-exception/"><code>duplicate-handler-exception</code></a> (<code>B014</code>)</li>
 <li><a href="../rules/useless-comparison/"><code>useless-comparison</code></a> (<code>B015</code>)</li>
 <li><a href="../rules/raise-literal/"><code>raise-literal</code></a> (<code>B016</code>)</li>
-<li><a href="../rules/assert-raises-exception/"><code>assert-raises-exception</code></a> (<code>B017</code>)</li>
+<li><a href="../rules/assert-raises-exception-or-base-exception/"><code>assert-raises-exception-or-base-exception</code></a> (<code>B017</code>)</li>
 <li><a href="../rules/useless-expression/"><code>useless-expression</code></a> (<code>B018</code>)</li>
 <li><a href="../rules/cached-instance-method/"><code>cached-instance-method</code></a> (<code>B019</code>)</li>
 <li><a href="../rules/loop-variable-overrides-iterator/"><code>loop-variable-overrides-iterator</code></a> (<code>B020</code>)</li>
@@ -2235,7 +2246,7 @@
 <li><a href="../rules/useless-contextlib-suppress/"><code>useless-contextlib-suppress</code></a> (<code>B022</code>)</li>
 <li><a href="../rules/function-uses-loop-variable/"><code>function-uses-loop-variable</code></a> (<code>B023</code>)</li>
 <li><a href="../rules/duplicate-try-block-exception/"><code>duplicate-try-block-exception</code></a> (<code>B025</code>)</li>
-<li><a href="../rules/star-arg-unpacking-after-keyword-arg/"><code>star-arg-unpacking-after-keyword-arg</code></a> (<code>B026</code>)</li>
+<li><a href="../rules/star-arg-after-keyword/"><code>star-arg-after-keyword</code></a> (<code>B026</code>)</li>
 <li><a href="../rules/except-with-empty-tuple/"><code>except-with-empty-tuple</code></a> (<code>B029</code>)</li>
 <li><a href="../rules/except-with-non-exception-classes/"><code>except-with-non-exception-classes</code></a> (<code>B030</code>)</li>
 <li><a href="../rules/reuse-of-groupby-generator/"><code>reuse-of-groupby-generator</code></a> (<code>B031</code>)</li>
@@ -2276,8 +2287,8 @@
 </ul>
 <h2 id="flake8-executable-exe"><a class="toclink" href="#flake8-executable-exe">flake8-executable (EXE)</a></h2>
 <ul>
-<li><a href="../rules/shebang-not-executable/"><code>shebang-not-executable</code></a> (<code>EXE001</code>)</li>
-<li><a href="../rules/shebang-missing-executable-file/"><code>shebang-missing-executable-file</code></a> (<code>EXE002</code>)</li>
+<li><a href="../rules/non-executable-file-with-shebang/"><code>non-executable-file-with-shebang</code></a> (<code>EXE001</code>)</li>
+<li><a href="../rules/executable-file-without-shebang/"><code>executable-file-without-shebang</code></a> (<code>EXE002</code>)</li>
 <li><a href="../rules/shebang-leading-whitespace/"><code>shebang-leading-whitespace</code></a> (<code>EXE004</code>)</li>
 <li><a href="../rules/shebang-not-first-line/"><code>shebang-not-first-line</code></a> (<code>EXE005</code>)</li>
 </ul>
@@ -2288,9 +2299,9 @@
 </ul>
 <h2 id="flake8-gettext-int"><a class="toclink" href="#flake8-gettext-int">flake8-gettext (INT)</a></h2>
 <ul>
-<li><a href="../rules/f-string-in-get-text-func-call/"><code>f-string-in-get-text-func-call</code></a> (<code>INT001</code>)</li>
-<li><a href="../rules/format-in-get-text-func-call/"><code>format-in-get-text-func-call</code></a> (<code>INT002</code>)</li>
-<li><a href="../rules/printf-in-get-text-func-call/"><code>printf-in-get-text-func-call</code></a> (<code>INT003</code>)</li>
+<li><a href="../rules/f-string-in-gettext-call/"><code>f-string-in-gettext-call</code></a> (<code>INT001</code>)</li>
+<li><a href="../rules/str-format-in-gettext-call/"><code>str-format-in-gettext-call</code></a> (<code>INT002</code>)</li>
+<li><a href="../rules/printf-in-gettext-call/"><code>printf-in-gettext-call</code></a> (<code>INT003</code>)</li>
 </ul>
 <h2 id="flake8-implicit-str-concat-isc"><a class="toclink" href="#flake8-implicit-str-concat-isc">flake8-implicit-str-concat (ISC)</a></h2>
 <ul>
@@ -2299,16 +2310,16 @@
 <h2 id="flake8-logging-log"><a class="toclink" href="#flake8-logging-log">flake8-logging (LOG)</a></h2>
 <ul>
 <li><a href="../rules/direct-logger-instantiation/"><code>direct-logger-instantiation</code></a> (<code>LOG001</code>)</li>
-<li><a href="../rules/invalid-get-logger-argument/"><code>invalid-get-logger-argument</code></a> (<code>LOG002</code>)</li>
-<li><a href="../rules/undocumented-warn/"><code>undocumented-warn</code></a> (<code>LOG009</code>)</li>
-<li><a href="../rules/exc-info-outside-except-handler/"><code>exc-info-outside-except-handler</code></a> (<code>LOG014</code>)</li>
+<li><a href="../rules/file-path-as-logger-name/"><code>file-path-as-logger-name</code></a> (<code>LOG002</code>)</li>
+<li><a href="../rules/logging-warn-constant/"><code>logging-warn-constant</code></a> (<code>LOG009</code>)</li>
+<li><a href="../rules/logging-exc-info-outside-except-handler/"><code>logging-exc-info-outside-except-handler</code></a> (<code>LOG014</code>)</li>
 <li><a href="../rules/root-logger-call/"><code>root-logger-call</code></a> (<code>LOG015</code>)</li>
 </ul>
 <h2 id="flake8-logging-format-g"><a class="toclink" href="#flake8-logging-format-g">flake8-logging-format (G)</a></h2>
 <ul>
 <li><a href="../rules/logging-warn/"><code>logging-warn</code></a> (<code>G010</code>)</li>
 <li><a href="../rules/logging-extra-attr-clash/"><code>logging-extra-attr-clash</code></a> (<code>G101</code>)</li>
-<li><a href="../rules/logging-exc-info/"><code>logging-exc-info</code></a> (<code>G201</code>)</li>
+<li><a href="../rules/logging-error-with-exc-info/"><code>logging-error-with-exc-info</code></a> (<code>G201</code>)</li>
 <li><a href="../rules/logging-redundant-exc-info/"><code>logging-redundant-exc-info</code></a> (<code>G202</code>)</li>
 </ul>
 <h2 id="flake8-pie-pie"><a class="toclink" href="#flake8-pie-pie">flake8-pie (PIE)</a></h2>
@@ -2324,17 +2335,17 @@
 </ul>
 <h2 id="flake8-pyi-pyi"><a class="toclink" href="#flake8-pyi-pyi">flake8-pyi (PYI)</a></h2>
 <ul>
-<li><a href="../rules/unprefixed-type-param/"><code>unprefixed-type-param</code></a> (<code>PYI001</code>)</li>
+<li><a href="../rules/public-type-var-in-stub/"><code>public-type-var-in-stub</code></a> (<code>PYI001</code>)</li>
 <li><a href="../rules/complex-if-statement-in-stub/"><code>complex-if-statement-in-stub</code></a> (<code>PYI002</code>)</li>
-<li><a href="../rules/unrecognized-version-info-check/"><code>unrecognized-version-info-check</code></a> (<code>PYI003</code>)</li>
-<li><a href="../rules/patch-version-comparison/"><code>patch-version-comparison</code></a> (<code>PYI004</code>)</li>
-<li><a href="../rules/wrong-tuple-length-version-comparison/"><code>wrong-tuple-length-version-comparison</code></a> (<code>PYI005</code>)</li>
+<li><a href="../rules/unrecognized-version-info-check-in-stub/"><code>unrecognized-version-info-check-in-stub</code></a> (<code>PYI003</code>)</li>
+<li><a href="../rules/patch-version-comparison-in-stub/"><code>patch-version-comparison-in-stub</code></a> (<code>PYI004</code>)</li>
+<li><a href="../rules/wrong-tuple-length-version-comparison-in-stub/"><code>wrong-tuple-length-version-comparison-in-stub</code></a> (<code>PYI005</code>)</li>
 <li><a href="../rules/bad-version-info-comparison/"><code>bad-version-info-comparison</code></a> (<code>PYI006</code>)</li>
-<li><a href="../rules/unrecognized-platform-check/"><code>unrecognized-platform-check</code></a> (<code>PYI007</code>)</li>
-<li><a href="../rules/unrecognized-platform-name/"><code>unrecognized-platform-name</code></a> (<code>PYI008</code>)</li>
+<li><a href="../rules/unrecognized-platform-check-in-stub/"><code>unrecognized-platform-check-in-stub</code></a> (<code>PYI007</code>)</li>
+<li><a href="../rules/unrecognized-platform-name-in-stub/"><code>unrecognized-platform-name-in-stub</code></a> (<code>PYI008</code>)</li>
 <li><a href="../rules/pass-statement-stub-body/"><code>pass-statement-stub-body</code></a> (<code>PYI009</code>)</li>
 <li><a href="../rules/non-empty-stub-body/"><code>non-empty-stub-body</code></a> (<code>PYI010</code>)</li>
-<li><a href="../rules/pass-in-class-body/"><code>pass-in-class-body</code></a> (<code>PYI012</code>)</li>
+<li><a href="../rules/pass-in-stub-class-body/"><code>pass-in-stub-class-body</code></a> (<code>PYI012</code>)</li>
 <li><a href="../rules/ellipsis-in-non-empty-class-body/"><code>ellipsis-in-non-empty-class-body</code></a> (<code>PYI013</code>)</li>
 <li><a href="../rules/assignment-default-in-stub/"><code>assignment-default-in-stub</code></a> (<code>PYI015</code>)</li>
 <li><a href="../rules/duplicate-union-member/"><code>duplicate-union-member</code></a> (<code>PYI016</code>)</li>
@@ -2343,7 +2354,7 @@
 <li><a href="../rules/custom-type-var-for-self/"><code>custom-type-var-for-self</code></a> (<code>PYI019</code>)</li>
 <li><a href="../rules/quoted-annotation-in-stub/"><code>quoted-annotation-in-stub</code></a> (<code>PYI020</code>)</li>
 <li><a href="../rules/unaliased-collections-abc-set-import/"><code>unaliased-collections-abc-set-import</code></a> (<code>PYI025</code>)</li>
-<li><a href="../rules/type-alias-without-annotation/"><code>type-alias-without-annotation</code></a> (<code>PYI026</code>)</li>
+<li><a href="../rules/unannotated-type-alias-in-stub/"><code>unannotated-type-alias-in-stub</code></a> (<code>PYI026</code>)</li>
 <li><a href="../rules/str-or-repr-defined-in-stub/"><code>str-or-repr-defined-in-stub</code></a> (<code>PYI029</code>)</li>
 <li><a href="../rules/unnecessary-literal-union/"><code>unnecessary-literal-union</code></a> (<code>PYI030</code>)</li>
 <li><a href="../rules/any-eq-ne-annotation/"><code>any-eq-ne-annotation</code></a> (<code>PYI032</code>)</li>
@@ -2360,11 +2371,11 @@
 <li><a href="../rules/unused-private-type-alias/"><code>unused-private-type-alias</code></a> (<code>PYI047</code>)</li>
 <li><a href="../rules/stub-body-multiple-statements/"><code>stub-body-multiple-statements</code></a> (<code>PYI048</code>)</li>
 <li><a href="../rules/unused-private-typed-dict/"><code>unused-private-typed-dict</code></a> (<code>PYI049</code>)</li>
-<li><a href="../rules/no-return-argument-annotation-in-stub/"><code>no-return-argument-annotation-in-stub</code></a> (<code>PYI050</code>)</li>
+<li><a href="../rules/parameter-annotated-with-no-return/"><code>parameter-annotated-with-no-return</code></a> (<code>PYI050</code>)</li>
 <li><a href="../rules/unannotated-assignment-in-stub/"><code>unannotated-assignment-in-stub</code></a> (<code>PYI052</code>)</li>
 <li><a href="../rules/unnecessary-type-union/"><code>unnecessary-type-union</code></a> (<code>PYI055</code>)</li>
-<li><a href="../rules/byte-string-usage/"><code>byte-string-usage</code></a> (<code>PYI057</code>)</li>
-<li><a href="../rules/generator-return-from-iter-method/"><code>generator-return-from-iter-method</code></a> (<code>PYI058</code>)</li>
+<li><a href="../rules/deprecated-byte-string-type/"><code>deprecated-byte-string-type</code></a> (<code>PYI057</code>)</li>
+<li><a href="../rules/iter-method-with-generator-return-annotation/"><code>iter-method-with-generator-return-annotation</code></a> (<code>PYI058</code>)</li>
 <li><a href="../rules/generic-not-last-base-class/"><code>generic-not-last-base-class</code></a> (<code>PYI059</code>)</li>
 <li><a href="../rules/redundant-none-literal/"><code>redundant-none-literal</code></a> (<code>PYI061</code>)</li>
 <li><a href="../rules/duplicate-literal-member/"><code>duplicate-literal-member</code></a> (<code>PYI062</code>)</li>
@@ -2378,7 +2389,7 @@
 <li><a href="../rules/pytest-duplicate-parametrize-test-cases/"><code>pytest-duplicate-parametrize-test-cases</code></a> (<code>PT014</code>)</li>
 <li><a href="../rules/pytest-deprecated-yield-fixture/"><code>pytest-deprecated-yield-fixture</code></a> (<code>PT020</code>)</li>
 <li><a href="../rules/pytest-erroneous-use-fixtures-on-fixture/"><code>pytest-erroneous-use-fixtures-on-fixture</code></a> (<code>PT025</code>)</li>
-<li><a href="../rules/pytest-use-fixtures-without-parameters/"><code>pytest-use-fixtures-without-parameters</code></a> (<code>PT026</code>)</li>
+<li><a href="../rules/pytest-use-fixtures-without-arguments/"><code>pytest-use-fixtures-without-arguments</code></a> (<code>PT026</code>)</li>
 <li><a href="../rules/pytest-warns-with-multiple-statements/"><code>pytest-warns-with-multiple-statements</code></a> (<code>PT031</code>)</li>
 </ul>
 <h2 id="flake8-return-ret"><a class="toclink" href="#flake8-return-ret">flake8-return (RET)</a></h2>
@@ -2391,9 +2402,9 @@
 <li><a href="../rules/collapsible-if/"><code>collapsible-if</code></a> (<code>SIM102</code>)</li>
 <li><a href="../rules/needless-bool/"><code>needless-bool</code></a> (<code>SIM103</code>)</li>
 <li><a href="../rules/return-in-try-except-finally/"><code>return-in-try-except-finally</code></a> (<code>SIM107</code>)</li>
-<li><a href="../rules/enumerate-for-loop/"><code>enumerate-for-loop</code></a> (<code>SIM113</code>)</li>
-<li><a href="../rules/if-with-same-arms/"><code>if-with-same-arms</code></a> (<code>SIM114</code>)</li>
-<li><a href="../rules/open-file-with-context-handler/"><code>open-file-with-context-handler</code></a> (<code>SIM115</code>)</li>
+<li><a href="../rules/manual-loop-counter/"><code>manual-loop-counter</code></a> (<code>SIM113</code>)</li>
+<li><a href="../rules/if-with-identical-branches/"><code>if-with-identical-branches</code></a> (<code>SIM114</code>)</li>
+<li><a href="../rules/open-file-without-context-manager/"><code>open-file-without-context-manager</code></a> (<code>SIM115</code>)</li>
 <li><a href="../rules/multiple-with-statements/"><code>multiple-with-statements</code></a> (<code>SIM117</code>)</li>
 <li><a href="../rules/in-dict-keys/"><code>in-dict-keys</code></a> (<code>SIM118</code>)</li>
 <li><a href="../rules/negate-equal-op/"><code>negate-equal-op</code></a> (<code>SIM201</code>)</li>
@@ -2423,7 +2434,7 @@
 </ul>
 <h2 id="flynt-fly"><a class="toclink" href="#flynt-fly">flynt (FLY)</a></h2>
 <ul>
-<li><a href="../rules/static-join-to-f-string/"><code>static-join-to-f-string</code></a> (<code>FLY002</code>)</li>
+<li><a href="../rules/unnecessary-str-join/"><code>unnecessary-str-join</code></a> (<code>FLY002</code>)</li>
 </ul>
 <h2 id="isort-i"><a class="toclink" href="#isort-i">isort (I)</a></h2>
 <ul>
@@ -2454,22 +2465,22 @@
 <li><a href="../rules/unused-import/"><code>unused-import</code></a> (<code>F401</code>)</li>
 <li><a href="../rules/import-shadowed-by-loop-var/"><code>import-shadowed-by-loop-var</code></a> (<code>F402</code>)</li>
 <li><a href="../rules/late-future-import/"><code>late-future-import</code></a> (<code>F404</code>)</li>
-<li><a href="../rules/undefined-local-with-nested-import-star-usage/"><code>undefined-local-with-nested-import-star-usage</code></a> (<code>F406</code>)</li>
+<li><a href="../rules/non-module-level-star-import/"><code>non-module-level-star-import</code></a> (<code>F406</code>)</li>
 <li><a href="../rules/future-feature-not-defined/"><code>future-feature-not-defined</code></a> (<code>F407</code>)</li>
-<li><a href="../rules/percent-format-invalid-format/"><code>percent-format-invalid-format</code></a> (<code>F501</code>)</li>
+<li><a href="../rules/percent-format-invalid-syntax/"><code>percent-format-invalid-syntax</code></a> (<code>F501</code>)</li>
 <li><a href="../rules/percent-format-expected-mapping/"><code>percent-format-expected-mapping</code></a> (<code>F502</code>)</li>
 <li><a href="../rules/percent-format-expected-sequence/"><code>percent-format-expected-sequence</code></a> (<code>F503</code>)</li>
-<li><a href="../rules/percent-format-extra-named-arguments/"><code>percent-format-extra-named-arguments</code></a> (<code>F504</code>)</li>
+<li><a href="../rules/percent-format-unused-named-arguments/"><code>percent-format-unused-named-arguments</code></a> (<code>F504</code>)</li>
 <li><a href="../rules/percent-format-missing-argument/"><code>percent-format-missing-argument</code></a> (<code>F505</code>)</li>
 <li><a href="../rules/percent-format-mixed-positional-and-named/"><code>percent-format-mixed-positional-and-named</code></a> (<code>F506</code>)</li>
 <li><a href="../rules/percent-format-positional-count-mismatch/"><code>percent-format-positional-count-mismatch</code></a> (<code>F507</code>)</li>
 <li><a href="../rules/percent-format-star-requires-sequence/"><code>percent-format-star-requires-sequence</code></a> (<code>F508</code>)</li>
 <li><a href="../rules/percent-format-unsupported-format-character/"><code>percent-format-unsupported-format-character</code></a> (<code>F509</code>)</li>
-<li><a href="../rules/string-dot-format-invalid-format/"><code>string-dot-format-invalid-format</code></a> (<code>F521</code>)</li>
-<li><a href="../rules/string-dot-format-extra-named-arguments/"><code>string-dot-format-extra-named-arguments</code></a> (<code>F522</code>)</li>
-<li><a href="../rules/string-dot-format-extra-positional-arguments/"><code>string-dot-format-extra-positional-arguments</code></a> (<code>F523</code>)</li>
-<li><a href="../rules/string-dot-format-missing-arguments/"><code>string-dot-format-missing-arguments</code></a> (<code>F524</code>)</li>
-<li><a href="../rules/string-dot-format-mixing-automatic/"><code>string-dot-format-mixing-automatic</code></a> (<code>F525</code>)</li>
+<li><a href="../rules/str-format-invalid-syntax/"><code>str-format-invalid-syntax</code></a> (<code>F521</code>)</li>
+<li><a href="../rules/str-format-unused-keyword-arguments/"><code>str-format-unused-keyword-arguments</code></a> (<code>F522</code>)</li>
+<li><a href="../rules/str-format-unused-positional-arguments/"><code>str-format-unused-positional-arguments</code></a> (<code>F523</code>)</li>
+<li><a href="../rules/str-format-missing-arguments/"><code>str-format-missing-arguments</code></a> (<code>F524</code>)</li>
+<li><a href="../rules/str-format-mixed-placeholder-numbering/"><code>str-format-mixed-placeholder-numbering</code></a> (<code>F525</code>)</li>
 <li><a href="../rules/f-string-missing-placeholders/"><code>f-string-missing-placeholders</code></a> (<code>F541</code>)</li>
 <li><a href="../rules/multi-value-repeated-key-literal/"><code>multi-value-repeated-key-literal</code></a> (<code>F601</code>)</li>
 <li><a href="../rules/multi-value-repeated-key-variable/"><code>multi-value-repeated-key-variable</code></a> (<code>F602</code>)</li>
@@ -2524,27 +2535,27 @@
 <li><a href="../rules/misplaced-bare-raise/"><code>misplaced-bare-raise</code></a> (<code>PLE0704</code>)</li>
 <li><a href="../rules/repeated-keyword-argument/"><code>repeated-keyword-argument</code></a> (<code>PLE1132</code>)</li>
 <li><a href="../rules/await-outside-async/"><code>await-outside-async</code></a> (<code>PLE1142</code>)</li>
-<li><a href="../rules/logging-too-many-args/"><code>logging-too-many-args</code></a> (<code>PLE1205</code>)</li>
-<li><a href="../rules/logging-too-few-args/"><code>logging-too-few-args</code></a> (<code>PLE1206</code>)</li>
+<li><a href="../rules/logging-too-many-arguments/"><code>logging-too-many-arguments</code></a> (<code>PLE1205</code>)</li>
+<li><a href="../rules/logging-too-few-arguments/"><code>logging-too-few-arguments</code></a> (<code>PLE1206</code>)</li>
 <li><a href="../rules/bad-string-format-character/"><code>bad-string-format-character</code></a> (<code>PLE1300</code>)</li>
 <li><a href="../rules/bad-string-format-type/"><code>bad-string-format-type</code></a> (<code>PLE1307</code>)</li>
 <li><a href="../rules/bad-str-strip-call/"><code>bad-str-strip-call</code></a> (<code>PLE1310</code>)</li>
-<li><a href="../rules/invalid-envvar-value/"><code>invalid-envvar-value</code></a> (<code>PLE1507</code>)</li>
+<li><a href="../rules/invalid-getenv-key/"><code>invalid-getenv-key</code></a> (<code>PLE1507</code>)</li>
 <li><a href="../rules/singledispatch-method/"><code>singledispatch-method</code></a> (<code>PLE1519</code>)</li>
 <li><a href="../rules/singledispatchmethod-function/"><code>singledispatchmethod-function</code></a> (<code>PLE1520</code>)</li>
 <li><a href="../rules/yield-from-in-async-function/"><code>yield-from-in-async-function</code></a> (<code>PLE1700</code>)</li>
 <li><a href="../rules/bidirectional-unicode/"><code>bidirectional-unicode</code></a> (<code>PLE2502</code>)</li>
-<li><a href="../rules/invalid-character-backspace/"><code>invalid-character-backspace</code></a> (<code>PLE2510</code>)</li>
-<li><a href="../rules/invalid-character-sub/"><code>invalid-character-sub</code></a> (<code>PLE2512</code>)</li>
-<li><a href="../rules/invalid-character-esc/"><code>invalid-character-esc</code></a> (<code>PLE2513</code>)</li>
-<li><a href="../rules/invalid-character-nul/"><code>invalid-character-nul</code></a> (<code>PLE2514</code>)</li>
-<li><a href="../rules/invalid-character-zero-width-space/"><code>invalid-character-zero-width-space</code></a> (<code>PLE2515</code>)</li>
+<li><a href="../rules/unescaped-backspace-character/"><code>unescaped-backspace-character</code></a> (<code>PLE2510</code>)</li>
+<li><a href="../rules/unescaped-substitute-character/"><code>unescaped-substitute-character</code></a> (<code>PLE2512</code>)</li>
+<li><a href="../rules/unescaped-escape-character/"><code>unescaped-escape-character</code></a> (<code>PLE2513</code>)</li>
+<li><a href="../rules/unescaped-null-character/"><code>unescaped-null-character</code></a> (<code>PLE2514</code>)</li>
+<li><a href="../rules/unescaped-zero-width-space-character/"><code>unescaped-zero-width-space-character</code></a> (<code>PLE2515</code>)</li>
 <li><a href="../rules/comparison-with-itself/"><code>comparison-with-itself</code></a> (<code>PLR0124</code>)</li>
 <li><a href="../rules/comparison-of-constant/"><code>comparison-of-constant</code></a> (<code>PLR0133</code>)</li>
 <li><a href="../rules/property-with-parameters/"><code>property-with-parameters</code></a> (<code>PLR0206</code>)</li>
 <li><a href="../rules/manual-from-import/"><code>manual-from-import</code></a> (<code>PLR0402</code>)</li>
-<li><a href="../rules/redefined-argument-from-local/"><code>redefined-argument-from-local</code></a> (<code>PLR1704</code>)</li>
-<li><a href="../rules/stop-iteration-return/"><code>stop-iteration-return</code></a> (<code>PLR1708</code>)</li>
+<li><a href="../rules/redefined-parameter-from-local/"><code>redefined-parameter-from-local</code></a> (<code>PLR1704</code>)</li>
+<li><a href="../rules/raise-stop-iteration-in-generator/"><code>raise-stop-iteration-in-generator</code></a> (<code>PLR1708</code>)</li>
 <li><a href="../rules/useless-return/"><code>useless-return</code></a> (<code>PLR1711</code>)</li>
 <li><a href="../rules/boolean-chained-comparison/"><code>boolean-chained-comparison</code></a> (<code>PLR1716</code>)</li>
 <li><a href="../rules/sys-exit-alias/"><code>sys-exit-alias</code></a> (<code>PLR1722</code>)</li>
@@ -2555,11 +2566,11 @@
 <li><a href="../rules/useless-else-on-loop/"><code>useless-else-on-loop</code></a> (<code>PLW0120</code>)</li>
 <li><a href="../rules/self-assigning-variable/"><code>self-assigning-variable</code></a> (<code>PLW0127</code>)</li>
 <li><a href="../rules/redeclared-assigned-name/"><code>redeclared-assigned-name</code></a> (<code>PLW0128</code>)</li>
-<li><a href="../rules/assert-on-string-literal/"><code>assert-on-string-literal</code></a> (<code>PLW0129</code>)</li>
+<li><a href="../rules/assert-string-literal/"><code>assert-string-literal</code></a> (<code>PLW0129</code>)</li>
 <li><a href="../rules/named-expr-without-context/"><code>named-expr-without-context</code></a> (<code>PLW0131</code>)</li>
 <li><a href="../rules/useless-exception-statement/"><code>useless-exception-statement</code></a> (<code>PLW0133</code>)</li>
 <li><a href="../rules/nan-comparison/"><code>nan-comparison</code></a> (<code>PLW0177</code>)</li>
-<li><a href="../rules/bad-staticmethod-argument/"><code>bad-staticmethod-argument</code></a> (<code>PLW0211</code>)</li>
+<li><a href="../rules/bad-staticmethod-parameter/"><code>bad-staticmethod-parameter</code></a> (<code>PLW0211</code>)</li>
 <li><a href="../rules/super-without-brackets/"><code>super-without-brackets</code></a> (<code>PLW0245</code>)</li>
 <li><a href="../rules/import-self/"><code>import-self</code></a> (<code>PLW0406</code>)</li>
 <li><a href="../rules/global-variable-not-assigned/"><code>global-variable-not-assigned</code></a> (<code>PLW0602</code>)</li>
@@ -2581,27 +2592,27 @@
 <li><a href="../rules/deprecated-unittest-alias/"><code>deprecated-unittest-alias</code></a> (<code>UP005</code>)</li>
 <li><a href="../rules/non-pep585-annotation/"><code>non-pep585-annotation</code></a> (<code>UP006</code>)</li>
 <li><a href="../rules/non-pep604-annotation-union/"><code>non-pep604-annotation-union</code></a> (<code>UP007</code>)</li>
-<li><a href="../rules/super-call-with-parameters/"><code>super-call-with-parameters</code></a> (<code>UP008</code>)</li>
+<li><a href="../rules/redundant-super-arguments/"><code>redundant-super-arguments</code></a> (<code>UP008</code>)</li>
 <li><a href="../rules/utf8-encoding-declaration/"><code>utf8-encoding-declaration</code></a> (<code>UP009</code>)</li>
 <li><a href="../rules/unnecessary-future-import/"><code>unnecessary-future-import</code></a> (<code>UP010</code>)</li>
-<li><a href="../rules/lru-cache-without-parameters/"><code>lru-cache-without-parameters</code></a> (<code>UP011</code>)</li>
+<li><a href="../rules/lru-cache-call-without-arguments/"><code>lru-cache-call-without-arguments</code></a> (<code>UP011</code>)</li>
 <li><a href="../rules/unnecessary-encode-utf8/"><code>unnecessary-encode-utf8</code></a> (<code>UP012</code>)</li>
-<li><a href="../rules/convert-named-tuple-functional-to-class/"><code>convert-named-tuple-functional-to-class</code></a> (<code>UP014</code>)</li>
+<li><a href="../rules/functional-named-tuple/"><code>functional-named-tuple</code></a> (<code>UP014</code>)</li>
 <li><a href="../rules/datetime-timezone-utc/"><code>datetime-timezone-utc</code></a> (<code>UP017</code>)</li>
-<li><a href="../rules/native-literals/"><code>native-literals</code></a> (<code>UP018</code>)</li>
+<li><a href="../rules/unnecessary-literal-constructor/"><code>unnecessary-literal-constructor</code></a> (<code>UP018</code>)</li>
 <li><a href="../rules/typing-text-str-alias/"><code>typing-text-str-alias</code></a> (<code>UP019</code>)</li>
 <li><a href="../rules/open-alias/"><code>open-alias</code></a> (<code>UP020</code>)</li>
-<li><a href="../rules/replace-universal-newlines/"><code>replace-universal-newlines</code></a> (<code>UP021</code>)</li>
-<li><a href="../rules/replace-stdout-stderr/"><code>replace-stdout-stderr</code></a> (<code>UP022</code>)</li>
+<li><a href="../rules/subprocess-run-with-universal-newlines/"><code>subprocess-run-with-universal-newlines</code></a> (<code>UP021</code>)</li>
+<li><a href="../rules/subprocess-run-with-piped-stdout-and-stderr/"><code>subprocess-run-with-piped-stdout-and-stderr</code></a> (<code>UP022</code>)</li>
 <li><a href="../rules/deprecated-c-element-tree/"><code>deprecated-c-element-tree</code></a> (<code>UP023</code>)</li>
 <li><a href="../rules/os-error-alias/"><code>os-error-alias</code></a> (<code>UP024</code>)</li>
 <li><a href="../rules/unicode-kind-prefix/"><code>unicode-kind-prefix</code></a> (<code>UP025</code>)</li>
 <li><a href="../rules/deprecated-mock-import/"><code>deprecated-mock-import</code></a> (<code>UP026</code>)</li>
 <li><a href="../rules/yield-in-for-loop/"><code>yield-in-for-loop</code></a> (<code>UP028</code>)</li>
 <li><a href="../rules/unnecessary-builtin-import/"><code>unnecessary-builtin-import</code></a> (<code>UP029</code>)</li>
-<li><a href="../rules/format-literals/"><code>format-literals</code></a> (<code>UP030</code>)</li>
+<li><a href="../rules/unnecessary-positional-str-format-indices/"><code>unnecessary-positional-str-format-indices</code></a> (<code>UP030</code>)</li>
 <li><a href="../rules/printf-string-formatting/"><code>printf-string-formatting</code></a> (<code>UP031</code>)</li>
-<li><a href="../rules/f-string/"><code>f-string</code></a> (<code>UP032</code>)</li>
+<li><a href="../rules/str-format/"><code>str-format</code></a> (<code>UP032</code>)</li>
 <li><a href="../rules/lru-cache-with-maxsize-none/"><code>lru-cache-with-maxsize-none</code></a> (<code>UP033</code>)</li>
 <li><a href="../rules/extraneous-parentheses/"><code>extraneous-parentheses</code></a> (<code>UP034</code>)</li>
 <li><a href="../rules/deprecated-import/"><code>deprecated-import</code></a> (<code>UP035</code>)</li>
@@ -2610,7 +2621,7 @@
 <li><a href="../rules/unnecessary-class-parentheses/"><code>unnecessary-class-parentheses</code></a> (<code>UP039</code>)</li>
 <li><a href="../rules/non-pep695-type-alias/"><code>non-pep695-type-alias</code></a> (<code>UP040</code>)</li>
 <li><a href="../rules/timeout-error-alias/"><code>timeout-error-alias</code></a> (<code>UP041</code>)</li>
-<li><a href="../rules/unnecessary-default-type-args/"><code>unnecessary-default-type-args</code></a> (<code>UP043</code>)</li>
+<li><a href="../rules/unnecessary-default-type-arguments/"><code>unnecessary-default-type-arguments</code></a> (<code>UP043</code>)</li>
 <li><a href="../rules/non-pep646-unpack/"><code>non-pep646-unpack</code></a> (<code>UP044</code>)</li>
 <li><a href="../rules/non-pep604-annotation-optional/"><code>non-pep604-annotation-optional</code></a> (<code>UP045</code>)</li>
 <li><a href="../rules/non-pep695-generic-class/"><code>non-pep695-generic-class</code></a> (<code>UP046</code>)</li>
@@ -2641,8 +2652,8 @@
 <h2 id="ruff-specific-rules-ruf"><a class="toclink" href="#ruff-specific-rules-ruf">Ruff-specific rules (RUF)</a></h2>
 <ul>
 <li><a href="../rules/zip-instead-of-pairwise/"><code>zip-instead-of-pairwise</code></a> (<code>RUF007</code>)</li>
-<li><a href="../rules/mutable-dataclass-default/"><code>mutable-dataclass-default</code></a> (<code>RUF008</code>)</li>
-<li><a href="../rules/function-call-in-dataclass-default-argument/"><code>function-call-in-dataclass-default-argument</code></a> (<code>RUF009</code>)</li>
+<li><a href="../rules/mutable-dataclass-field-default/"><code>mutable-dataclass-field-default</code></a> (<code>RUF008</code>)</li>
+<li><a href="../rules/function-call-in-dataclass-field-default/"><code>function-call-in-dataclass-field-default</code></a> (<code>RUF009</code>)</li>
 <li><a href="../rules/explicit-f-string-type-conversion/"><code>explicit-f-string-type-conversion</code></a> (<code>RUF010</code>)</li>
 <li><a href="../rules/mutable-class-default/"><code>mutable-class-default</code></a> (<code>RUF012</code>)</li>
 <li><a href="../rules/implicit-optional/"><code>implicit-optional</code></a> (<code>RUF013</code>)</li>
@@ -2660,8 +2671,8 @@
 <li><a href="../rules/assert-with-print-message/"><code>assert-with-print-message</code></a> (<code>RUF030</code>)</li>
 <li><a href="../rules/decimal-from-float-literal/"><code>decimal-from-float-literal</code></a> (<code>RUF032</code>)</li>
 <li><a href="../rules/post-init-default/"><code>post-init-default</code></a> (<code>RUF033</code>)</li>
-<li><a href="../rules/useless-if-else/"><code>useless-if-else</code></a> (<code>RUF034</code>)</li>
-<li><a href="../rules/invalid-assert-message-literal-argument/"><code>invalid-assert-message-literal-argument</code></a> (<code>RUF040</code>)</li>
+<li><a href="../rules/if-expr-with-identical-branches/"><code>if-expr-with-identical-branches</code></a> (<code>RUF034</code>)</li>
+<li><a href="../rules/non-string-literal-as-assert-message/"><code>non-string-literal-as-assert-message</code></a> (<code>RUF040</code>)</li>
 <li><a href="../rules/unnecessary-nested-literal/"><code>unnecessary-nested-literal</code></a> (<code>RUF041</code>)</li>
 <li><a href="../rules/unnecessary-cast-to-int/"><code>unnecessary-cast-to-int</code></a> (<code>RUF046</code>)</li>
 <li><a href="../rules/map-int-version-parsing/"><code>map-int-version-parsing</code></a> (<code>RUF048</code>)</li>
@@ -2673,17 +2684,17 @@
 <li><a href="../rules/unused-unpacked-variable/"><code>unused-unpacked-variable</code></a> (<code>RUF059</code>)</li>
 <li><a href="../rules/access-annotations-from-class-dict/"><code>access-annotations-from-class-dict</code></a> (<code>RUF063</code>)</li>
 <li><a href="../rules/duplicate-entry-in-dunder-all/"><code>duplicate-entry-in-dunder-all</code></a> (<code>RUF068</code>)</li>
-<li><a href="../rules/unused-noqa/"><code>unused-noqa</code></a> (<code>RUF100</code>)</li>
-<li><a href="../rules/redirected-noqa/"><code>redirected-noqa</code></a> (<code>RUF101</code>)</li>
+<li><a href="../rules/unused-suppression-comment/"><code>unused-suppression-comment</code></a> (<code>RUF100</code>)</li>
+<li><a href="../rules/renamed-rule-in-suppression-comment/"><code>renamed-rule-in-suppression-comment</code></a> (<code>RUF101</code>)</li>
 <li><a href="../rules/invalid-pyproject-toml/"><code>invalid-pyproject-toml</code></a> (<code>RUF200</code>)</li>
 </ul>
 <h2 id="tryceratops-try"><a class="toclink" href="#tryceratops-try">tryceratops (TRY)</a></h2>
 <ul>
-<li><a href="../rules/raise-vanilla-class/"><code>raise-vanilla-class</code></a> (<code>TRY002</code>)</li>
+<li><a href="../rules/raise-exception-or-base-exception/"><code>raise-exception-or-base-exception</code></a> (<code>TRY002</code>)</li>
 <li><a href="../rules/type-check-without-type-error/"><code>type-check-without-type-error</code></a> (<code>TRY004</code>)</li>
 <li><a href="../rules/verbose-raise/"><code>verbose-raise</code></a> (<code>TRY201</code>)</li>
 <li><a href="../rules/useless-try-except/"><code>useless-try-except</code></a> (<code>TRY203</code>)</li>
-<li><a href="../rules/verbose-log-message/"><code>verbose-log-message</code></a> (<code>TRY401</code>)</li>
+<li><a href="../rules/redundant-exception-in-logging-message/"><code>redundant-exception-in-logging-message</code></a> (<code>TRY401</code>)</li>
 </ul>
 
 
