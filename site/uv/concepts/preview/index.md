@@ -226,6 +226,10 @@ The `uv publish` command requires distribution filenames to be normalized. Files
 
 The `uv pip install` and `uv pip sync` commands can install dependencies from `pylock.toml` files, the standardized Python lockfile format. For example, use `uv pip install -r pylock.toml` or `uv pip sync pylock.toml`; enabling this feature silences the preview warning.
 
+### [`pypi-attestations`](#pypi-attestations)
+
+Add support for publish attestations with `uv publish`. Generating attestations requires trusted publishing.
+
 ### [`python-install-default`](#python-install-default)
 
 The `uv python install --default` option installs `python` and `python3` executables alongside the versioned executable, making a uv-managed Python available without specifying its minor version. When no version is requested and no `.python-version` file is found, enabling this feature also makes `uv python install` create these executables by default. See [installing Python executables](../python-versions/#installing-python-executables) for details about the installation location and handling of existing executables.
