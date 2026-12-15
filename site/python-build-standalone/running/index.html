@@ -978,18 +978,18 @@ free-threaded archives are identified by <code>freethreaded</code> in the filena
 <p>Distributions are defined as zstandard or gzip compressed tarballs.</p>
 <p>Modern versions of <code>tar</code> support zstandard and you can extract
 like any normal archive:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ tar -axvf path/to/distribution.tar.zstd
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ tar -axvf path/to/distribution.tar.zst
 </code></pre></div>
 <p>(The <code>-a</code> argument tells tar to guess the compression format by
 the file extension.)</p>
 <p>If your <code>tar</code> doesn't support <code>-a</code> (e.g. the default macOS <code>tar</code>),
 try:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ tar xvf path/to/distribution.tar.zstd
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ tar xvf path/to/distribution.tar.zst
 </code></pre></div>
-<p>If you do not have <code>tar</code>, you can install and use the <code>zstd</code>
-tool (typically available via a <code>zstd</code> or <code>zstandard</code> system
-package):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ zstd -d path/to/distribution.tar.zstd
+<p>If your <code>tar</code> cannot decompress zstandard archives, install and use the
+<code>zstd</code> tool (typically available via a <code>zstd</code> or <code>zstandard</code> system package)
+to decompress the archive first:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ zstd -d path/to/distribution.tar.zst
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>$ tar -xvf path/to/distribution.tar
 </code></pre></div>
 <p>To extract the distribution with Python (3.14+), use the following code.</p>
