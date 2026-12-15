@@ -459,10 +459,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-of-libedit-on-linux" class="md-nav__link">
+  <a href="#use-of-libedit-on-linux-and-macos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Use of libedit on Linux
+        Use of libedit on Linux and macOS
       
     </span>
   </a>
@@ -651,10 +651,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-of-libedit-on-linux" class="md-nav__link">
+  <a href="#use-of-libedit-on-linux-and-macos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Use of libedit on Linux
+        Use of libedit on Linux and macOS
       
     </span>
   </a>
@@ -710,49 +710,42 @@ with the Python ecosystem, there are a few known behavior quirks that
 affect specific environments, packages, or use cases.</p>
 <p><a id="quirk-backspace-key"></a></p>
 <h2 id="if-special-keys-do-not-work-in-the-python-repl"><a class="toclink" href="#if-special-keys-do-not-work-in-the-python-repl">If special keys do not work in the Python REPL</a></h2>
-<p>If you attempt to run <code>python</code> and the backspace key doesn't
-erase characters or the arrow keys don't work as expected, this
-is because the executable can't find the <em>terminfo database</em>.</p>
+<p>If you run <code>python</code> and the backspace key doesn't erase characters or the
+arrow keys don't work as expected, the executable can't find the <em>terminfo
+database</em>.</p>
 <p>If this happens, the Python REPL will print the following warning
 message on startup:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Cannot read termcap database;
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>using dumb terminal settings.
 </code></pre></div>
 <p>When you type a special key like the backspace key, this is
-registered as a key press. There is special software (typically
-<code>readline</code> or <code>libedit</code>) that most interactive programs use
-that intercepts these special key presses and converts them into
-special behavior, such as moving the cursor back instead of
+registered as a key press. Most interactive programs use software such as
+<code>readline</code> or <code>libedit</code> to intercept these special key presses and convert
+them into special behavior, such as moving the cursor back instead of
 forward. But because computer environments are different,
 there needs to be some definition of how these special
 behaviors are performed. This is the <em>terminfo database</em>.</p>
-<p>When <code>readline</code> and <code>libedit</code> are compiled, there is
-typically a hard-coded set of search locations for the
-<em>terminfo database</em> baked into the built library. And when
-you build a program (like Python) locally, you link against
-<code>readline</code> or <code>libedit</code> and get these default locations
-<em>for free</em>.</p>
-<p>These Python distributions compile and use their own version of
-<code>libedit</code> to avoid a dependency on what is (or isn't) installed on
-your system. This means that they do not use your system-provided
-libraries for reading the <em>terminfo database</em>. This version of
-<code>libedit</code> is configured to look for in locations that should work for
-most OSes (specifically, <code>/usr/share/terminfo</code> on macOS, and
-<code>/etc/terminfo</code>, <code>/lib/terminfo</code>, and <code>/usr/share/terminfo</code> on
-Linux, which should cover all major Linux distributions), but it is
-possible that your environment has it somewhere else. If your OS stores
-the <em>terminfo database</em> in an uncommon location, you can set the
-<code>TERMINFO_DIRS</code> environment variable so that <code>libedit</code> can find it.</p>
-<p>For instance, you may need to do something like:</p>
+<p>When <code>readline</code> or <code>libedit</code> is compiled, a set of search locations for the
+<em>terminfo database</em> is typically built into the library. When you build a
+program such as Python locally, you link against the library and get these
+default locations <em>for free</em>.</p>
+<p>The Linux distributions build and use their own <code>libedit</code> to avoid depending
+on a system-provided <code>libedit</code>. The bundled <code>ncurses</code> library is configured to
+search <code>/etc/terminfo</code>, <code>/lib/terminfo</code>, and <code>/usr/share/terminfo</code> for the
+<em>terminfo database</em>. These locations cover most Linux distributions. If your
+system stores the database elsewhere, set <code>TERMINFO_DIRS</code> to its location.</p>
+<p>The macOS distributions use the system <code>libedit</code> and <code>libncurses</code> instead.
+Their terminfo lookup behavior comes from the system libraries.</p>
+<p>For instance, on Linux you may need to do something like:</p>
 <blockquote>
 <p>$ TERMINFO_DIRS=/uncommon/place/terminfo install/bin/python3.10</p>
 </blockquote>
-<p>If you are running on a relatively standard OS and this does not work
-out of the box, please file a bug report so we can add the location of
+<p>If you are running on a relatively standard Linux system and this does not
+work out of the box, please file a bug report so we can add the location of
 the <em>terminfo database</em> to the build.</p>
 <p>For convenience, a relatively recent copy of the terminfo database
-is distributed in the <code>share/terminfo</code> directory (<code>../../share/terminfo</code>
-relative to the <code>bin/python3</code> executable) in Linux distributions. Note
+is distributed in the <code>share/terminfo</code> directory (<code>../share/terminfo</code>
+relative to the <code>bin</code> directory) in Linux distributions. Note
 that ncurses and derived libraries don't know how to find this directory
 since they are configured to use absolute paths to the terminfo database
 and the absolute path of the Python distribution is obviously not known
@@ -773,7 +766,7 @@ macOS installers and Apple's build of Python do not ship support for
 Tix, either, so this project behaves similarly to those distributions.</p>
 <p><a id="quirk-windows-no-pip"></a></p>
 <h2 id="no-pipexe-on-windows"><a class="toclink" href="#no-pipexe-on-windows">No <code>pip.exe</code> on Windows</a></h2>
-<p>The Windows distributions have <code>pip</code> installed however no <code>Scripts/pip.exe</code>,
+<p>The Windows distributions have <code>pip</code> installed, but no <code>Scripts/pip.exe</code>,
 <code>Scripts/pip3.exe</code>, and <code>Scripts/pipX.Y.exe</code> files are provided because
 the way these executables are built isn't portable. (It might be possible to
 change how these are built to make them portable.)</p>
@@ -787,7 +780,7 @@ This functionality requires a symbol from <code>libclang_rt</code>, which may no
 be linked by default. Failure to link against <code>libclang_rt</code> could result
 in a linker error due to an undefined symbol <code>___isOSVersionAtLeast</code>.</p>
 <p>To work around this linker failure, link against the static library
-<code>libclang_rt.&lt;platform&gt;.a</code> present in the Clang installation. e.g.
+<code>libclang_rt.&lt;platform&gt;.a</code> present in the Clang installation, such as
 <code>libclang_rt.osx.a</code>. You can find this library by invoking
 <code>clang --print-search-dirs</code> and looking in the <code>lib/darwin</code> directory
 under the printed <code>libraries</code> directory. An example path is
@@ -799,10 +792,8 @@ build/version of Clang is supported. Use at your own risk.</p>
 <p>See <a href="https://jonnyzzz.com/blog/2018/06/05/link-error-2/">https://jonnyzzz.com/blog/2018/06/05/link-error-2/</a> and
 <a href="https://jonnyzzz.com/blog/2018/06/13/link-error-3/">https://jonnyzzz.com/blog/2018/06/13/link-error-3/</a> for more on this topic.</p>
 <p><a id="quirk-linux-libedit"></a></p>
-<h2 id="use-of-libedit-on-linux"><a class="toclink" href="#use-of-libedit-on-linux">Use of <code>libedit</code> on Linux</a></h2>
-<p>Python 3.10+ Linux distributions link against <code>libedit</code> (as opposed to
-<code>readline</code>) by default, as <code>libedit</code> is supported on 3.10+ outside of
-macOS.</p>
+<h2 id="use-of-libedit-on-linux-and-macos"><a class="toclink" href="#use-of-libedit-on-linux-and-macos">Use of <code>libedit</code> on Linux and macOS</a></h2>
+<p>Python 3.10+ Linux and macOS distributions link against <code>libedit</code> by default.</p>
 <p>Most Python builds on Linux will link against <code>readline</code> because <code>readline</code>
 is the dominant library on Linux.</p>
 <p>Some functionality may behave subtly differently as a result of our choice

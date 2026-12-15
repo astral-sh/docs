@@ -796,17 +796,23 @@
 <p><a id="technotes"></a></p>
 <h1 id="technical-notes"><a class="toclink" href="#technical-notes">Technical Notes</a></h1>
 <h2 id="how-it-works"><a class="toclink" href="#how-it-works">How It Works</a></h2>
-<p>The first thing the <code>build.py</code> scripts do is bootstrap an environment
-for building Python. Linux builds use Docker images based on deterministic
-Debian snapshots selected for each target:</p>
+<p>The <code>build.py</code> scripts first bootstrap an environment for building Python.
+Linux builds use Docker images based on deterministic Debian 13 (Trixie)
+snapshots. Build tools and host programs run against the libraries in these
+images.</p>
+<p>For most Linux targets, CPython and its dependencies are built with a prebuilt
+LLVM toolchain against a target sysroot. The sysroot provides glibc and headers
+from an older Debian release, allowing the resulting distributions to run on
+Linux systems with older glibc versions. The sysroot depends on the target
+architecture.</p>
 <ul>
-<li>x86-64 targets use Debian Jessie and a prebuilt Clang toolchain.</li>
-<li>aarch64 targets use Debian Stretch and a prebuilt Clang toolchain.</li>
-<li>Other cross-compiled targets generally use Debian Stretch and
-  Debian-provided GCC cross-compilers.</li>
-<li>riscv64 targets use Debian Buster and a Debian-provided GCC
-  cross-compiler.</li>
+<li>x86-64 targets use a Debian Jessie sysroot.</li>
+<li>aarch64 targets and most other cross-compiled targets use Debian Stretch
+  sysroots.</li>
+<li>riscv64 uses a Debian Buster sysroot.</li>
 </ul>
+<p>These sysroots keep the target libraries and headers independent of the
+Debian 13 build environment. Musl targets use their own target libc instead.</p>
 <p>The selected toolchain is used to build Python's dependencies (OpenSSL,
 ncurses, libedit, SQLite, etc.). Finally, Python itself is built.</p>
 <p>On Linux and macOS, the default build installs most standard-library extension
@@ -860,7 +866,7 @@ is a thorny situation, as terminal databases can be difficult to
 distribute because end-users often want software to respect their
 terminal databases. But for that to work, <code>ncurses</code> needs to be compiled
 in a way that respects the user's environment.</p>
-<p>On macOS, we use the system <code>libedit</code> and <code>libncurses</code>, which is
+<p>On macOS, we use the system <code>libedit</code> and <code>libncurses</code>, which are
 typically provided in <code>/usr/lib</code>.</p>
 <p>On Linux, we build <code>libedit</code> and <code>ncurses</code> from source and statically
 link against their respective libraries. Project releases before 2023 linked
@@ -876,7 +882,7 @@ implications.</p>
 <code>-lintl</code>. If it works, Python is linked against <code>libintl</code>. If it doesn't,
 <code>libintl</code> is omitted. (Search <code>configure</code> for <code>ac_cv_lib_intl_textdomain</code>
 and <code>-lintl</code> references.)</p>
-<p>With the container based build environment on Linux, presence of <code>gettext</code>
+<p>With the container-based build environment on Linux, the presence of <code>gettext</code>
 and <code>libintl</code> is deterministic. However, on macOS where there is no
 sandboxing of the build environment, Python's configure script can find and
 use a <code>gettext</code>/<code>libintl</code> installed outside the system default (e.g. via
@@ -899,9 +905,9 @@ the <code>libnsl</code> dependency. See further discussion in
 <p>This section documents some of the work that needs to be performed
 when upgrading CPython major versions.</p>
 <h3 id="review-release-notes"><a class="toclink" href="#review-release-notes">Review Release Notes</a></h3>
-<p>CPython's release notes often have a section on build system changes.
-e.g. <a href="https://docs.python.org/3/whatsnew/3.13.html#build-changes">https://docs.python.org/3/whatsnew/3.13.html#build-changes</a>.
-These are a must review.</p>
+<p>CPython's release notes often have a section on build system changes, such as
+<a href="https://docs.python.org/3/whatsnew/3.13.html#build-changes">https://docs.python.org/3/whatsnew/3.13.html#build-changes</a>.
+Review these sections when upgrading.</p>
 <h3 id="modulessetup"><a class="toclink" href="#modulessetup"><code>Modules/Setup</code></a></h3>
 <p>The <code>Modules/Setup</code> file defines the default extension build settings.</p>
 <p>We need to audit it for differences such as added/removed extensions,
