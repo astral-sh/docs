@@ -1280,7 +1280,7 @@ Files that cannot be parsed as PEM certificates are ignored. uv resolves symlink
 
 Only PEM-encoded files are supported, i.e., DER-encoded files are not supported.
 
-When set, this overrides the default certificate source (bundled Mozilla roots or system certificates). Only the certificates in this directory will be trusted.
+A non-empty value overrides the default certificate source (bundled Mozilla roots or system certificates). If `SSL_CERT_FILE` is also set, uv trusts certificates from both the file and the directories.
 
 ### [`SSL_CERT_FILE`](#ssl_cert_file)
 
@@ -1290,7 +1290,7 @@ Path to a CA certificate bundle file for TLS connections.
 
 Requires a PEM-encoded certificate file (e.g., `certs.pem`, `ca-bundle.crt`). DER-encoded files are not supported.
 
-When set, this overrides the default certificate source (bundled Mozilla roots or system certificates). Only the certificates in this file will be trusted.
+A non-empty value overrides the default certificate source (bundled Mozilla roots or system certificates). If `SSL_CERT_DIR` is also set, uv trusts certificates from both the file and the directories.
 
 ### [`SSL_CLIENT_CERT`](#ssl_client_cert)
 

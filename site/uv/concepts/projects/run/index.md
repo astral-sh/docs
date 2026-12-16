@@ -81,4 +81,4 @@ uv does not cede control of the process to the spawned command in order to provi
 
 On Unix systems, uv will forward most signals (with the exception of SIGKILL, SIGCHLD, SIGIO, and SIGPOLL) to the child process. Since terminals send SIGINT to the foreground process group on Ctrl-C, uv will only forward a SIGINT to the child process if it is sent more than once or the child process group differs from uv's.
 
-On Windows, these concepts do not apply and uv ignores Ctrl-C events, deferring handling to the child process so it can exit cleanly.
+On Windows, uv ignores Ctrl-C and Ctrl-Break events so the child process can handle them. uv waits for the child to exit and returns its exit code.
