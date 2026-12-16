@@ -8981,15 +8981,17 @@ attempt to read a certificate from any regular file in the provided <code>SSL_CE
 <p>Files that cannot be parsed as PEM certificates are ignored. uv resolves symlinks and
 ignores dangling symlinks.</p>
 <p>Only PEM-encoded files are supported, i.e., DER-encoded files are not supported.</p>
-<p>When set, this overrides the default certificate source (bundled Mozilla roots or system
-certificates). Only the certificates in this directory will be trusted.</p>
+<p>A non-empty value overrides the default certificate source (bundled Mozilla roots or
+system certificates). If <code>SSL_CERT_FILE</code> is also set, uv trusts certificates from both
+the file and the directories.</p>
 <h3 id="ssl_cert_file"><a class="toclink" href="#ssl_cert_file"><code>SSL_CERT_FILE</code></a></h3>
 <p><small class="added-in">added in <code>0.1.14</code></small></p>
 <p>Path to a CA certificate bundle file for TLS connections.</p>
 <p>Requires a PEM-encoded certificate file (e.g., <code>certs.pem</code>, <code>ca-bundle.crt</code>). DER-encoded
 files are not supported.</p>
-<p>When set, this overrides the default certificate source (bundled Mozilla roots or system
-certificates). Only the certificates in this file will be trusted.</p>
+<p>A non-empty value overrides the default certificate source (bundled Mozilla roots or
+system certificates). If <code>SSL_CERT_DIR</code> is also set, uv trusts certificates from both
+the file and the directories.</p>
 <h3 id="ssl_client_cert"><a class="toclink" href="#ssl_client_cert"><code>SSL_CLIENT_CERT</code></a></h3>
 <p><small class="added-in">added in <code>0.2.11</code></small></p>
 <p>If set, uv will use this file for mTLS authentication.
