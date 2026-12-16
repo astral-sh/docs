@@ -46,6 +46,12 @@ pyproject.toml
 managed = false
 ```
 
+### [Virtual environment redirect files](#virtual-environment-redirect-files)
+
+uv also supports [PEP 832](https://peps.python.org/pep-0832/) redirect files. If `.venv` is a text file containing the path to an existing virtual environment, uv uses that environment. The path can be absolute or relative to the directory containing the redirect file.
+
+For example, if `.venv` contains `../envs/demo`, `uv sync` installs the project's dependencies into `../envs/demo` and leaves the redirect file in place.
+
 ### [Centralized project environments](#centralized-project-environments)
 
 With the [`centralized-project-envs` preview feature](../../preview/), uv stores the default project environment in its cache. uv attempts to maintain a `.venv` directory link to the cached environment so existing activation and editor workflows can continue to use the usual path. If link creation fails, uv attempts to write the cached environment path to `.venv` instead. If both attempts fail, uv continues using the cached environment directly, but tools relying on `.venv` may not discover it. Switching interpreters selects separate cached environments and can reuse them later.

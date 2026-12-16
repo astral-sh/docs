@@ -388,7 +388,9 @@ Require use of uv-managed Python versions.
 
 added in `0.1.19`
 
-Equivalent to the `--native-tls` command-line argument. If set to `true`, uv will load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates. (Deprecated: use `UV_SYSTEM_CERTS` instead.)
+Equivalent to the `--native-tls` command-line argument. If set to `true`, uv will load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates.
+
+This variable is deprecated. Replace `UV_NATIVE_TLS=true` with `UV_TLS_CA_STORE=system` and `UV_NATIVE_TLS=false` with `UV_TLS_CA_STORE=bundled`.
 
 ### [`UV_NO_BINARY`](#uv_no_binary)
 
@@ -873,6 +875,16 @@ added in `0.1.18`
 Equivalent to the `--system` command-line argument. If set to `true`, uv will use the first Python interpreter found in the system `PATH`.
 
 WARNING: `UV_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI) or containerized environments and should be used with caution, as modifying the system Python can lead to unexpected behavior.
+
+### [`UV_TLS_CA_STORE`](#uv_tls_ca_store)
+
+added in `0.13.17`
+
+Equivalent to the `--tls-ca-store` command-line argument. Set to `system` to use the system store or `bundled` to use the bundled Mozilla roots. Both `webpki` and `mozilla` are aliases for `bundled`.
+
+To trust both stores, set `UV_TLS_CA_STORE=system,bundled`. Use this combination with caution, as it can restore trust in roots removed from the system store.
+
+This variable takes precedence over `UV_SYSTEM_CERTS`. Custom CA certificates specified with `SSL_CERT_FILE` or `SSL_CERT_DIR` override the selected stores.
 
 ### [`UV_TOOL_BIN_DIR`](#uv_tool_bin_dir)
 

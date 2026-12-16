@@ -101,8 +101,8 @@
 <script type="application/ld+json">
   {
       
-      "datePublished": "2026-10-14 16:26:26Z",
-      "dateModified": "2026-10-14 16:26:26Z",
+      "datePublished": "2026-12-16 17:00:38Z",
+      "dateModified": "2026-12-16 17:00:38Z",
       
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -3754,6 +3754,11 @@ package's <code>pyproject.toml</code>, <code>setup.py</code>, or <code>setup.cfg
 <p>It's safe to run multiple uv commands concurrently, even against the same virtual environment. uv's
 cache supports multiple concurrent readers and writers. uv applies a file-based lock to the target
 virtual environment when installing, to avoid concurrent modifications across processes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you share a cache across breaking releases of uv, avoid cleaning or pruning the cache
+while another version is using it. See <a href="#cache-versioning">Cache versioning</a> for details.</p>
+</div>
 <p>Interrupted or overlapping HTTP cache refreshes can invalidate individual cache entries. uv detects
 incomplete policy updates and downloads the response again instead of using the invalid entry. With
 <code>--offline</code>, an affected entry is unavailable until it can be refreshed online.</p>
@@ -3832,6 +3837,10 @@ between a given pair of uv releases, then those releases may not be able to shar
 underlying cache entries.</p>
 <p>For example, it's safe to use a single shared cache for uv 0.4.12 and uv 0.4.13, though the cache
 itself may contain duplicate entries in the core metadata bucket due to the change in cache version.</p>
+<p>Across <a href="../../reference/policies/versioning/">breaking releases of uv</a>, cache maintenance operations
+such as <code>uv cache clean</code> and <code>uv cache prune</code> are not guaranteed to be race-free.</p>
+<p>For example, if a breaking release changes how uv locks the cache, running <code>uv cache clean</code> with an
+older version of uv could remove files that a newer version is still using.</p>
 
 
 
@@ -3852,7 +3861,7 @@ itself may contain duplicate entries in the core metadata bucket due to the chan
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 14, 2026 16:26:26 UTC">October 14, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 17:00:38 UTC">December 16, 2026</span>
   </span>
 
     

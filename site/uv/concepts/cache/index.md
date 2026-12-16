@@ -102,6 +102,10 @@ This will force uv to rebuild and reinstall `my-package` on every run, regardles
 
 It's safe to run multiple uv commands concurrently, even against the same virtual environment. uv's cache supports multiple concurrent readers and writers. uv applies a file-based lock to the target virtual environment when installing, to avoid concurrent modifications across processes.
 
+Note
+
+If you share a cache across breaking releases of uv, avoid cleaning or pruning the cache while another version is using it. See [Cache versioning](#cache-versioning) for details.
+
 Interrupted or overlapping HTTP cache refreshes can invalidate individual cache entries. uv detects incomplete policy updates and downloads the response again instead of using the invalid entry. With `--offline`, an affected entry is unavailable until it can be refreshed online.
 
 Note that it's *never* safe to modify the cache directly (e.g., by removing a file or directory).
@@ -159,3 +163,7 @@ For example, uv 0.4.13 included a breaking change to the core metadata bucket. A
 Since changes in the cache format are accompanied by changes in the cache version, multiple versions of uv can safely read and write to the same cache directory. However, if the cache version changed between a given pair of uv releases, then those releases may not be able to share the same underlying cache entries.
 
 For example, it's safe to use a single shared cache for uv 0.4.12 and uv 0.4.13, though the cache itself may contain duplicate entries in the core metadata bucket due to the change in cache version.
+
+Across [breaking releases of uv](../../reference/policies/versioning/), cache maintenance operations such as `uv cache clean` and `uv cache prune` are not guaranteed to be race-free.
+
+For example, if a breaking release changes how uv locks the cache, running `uv cache clean` with an older version of uv could remove files that a newer version is still using.

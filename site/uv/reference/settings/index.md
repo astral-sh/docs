@@ -1475,13 +1475,11 @@ ______________________________________________________________________
 
 Deprecated
 
-This option has been deprecated. use `system-certs` instead
+This option has been deprecated. Use `tls-ca-store` instead.
 
 Whether to load TLS certificates from the platform's native certificate store.
 
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads certificates from the platform's native certificate store instead.
-
-(Deprecated: use `system-certs` instead.)
+Set [`tls-ca-store`](#tls-ca-store) to `"system"` in place of `native-tls = true` or `"bundled"` in place of `native-tls = false`.
 
 **Default value**: `false`
 
@@ -2158,7 +2156,7 @@ ______________________________________________________________________
 
 Whether to load TLS certificates from the platform's native certificate store.
 
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads certificates from the platform's native certificate store instead.
+Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store) to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
 
 **Default value**: `false`
 
@@ -2170,6 +2168,32 @@ uv.toml
 
 ```
 system-certs = true
+```
+
+______________________________________________________________________
+
+### \[[`tls-ca-store`](#tls-ca-store)\](#tls-ca-store)
+
+The certificate authority (CA) stores to trust when verifying TLS certificates.
+
+Use `"system"` for the operating system's certificate store or `"bundled"` for the Mozilla roots bundled with uv. To trust both, specify a list. Including `"bundled"` can restore trust in roots removed from the system store.
+
+Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs) and `system-certs` over the deprecated [`native-tls`](#native-tls).
+
+If any file sets `tls-ca-store`, the highest-priority file that sets any of these three options determines the entire selection. For example, `system-certs = true` or `native-tls = true` in the project's `uv.toml` overrides `tls-ca-store = "bundled"` in the user's `uv.toml`.
+
+If no file sets `tls-ca-store`, `system-certs` takes precedence over `native-tls` even when `system-certs` comes from a lower-priority file.
+
+**Default value**: `"bundled"`
+
+**Type**: `str | list[str]`
+
+**Example usage**:
+
+uv.toml
+
+```
+tls-ca-store = ["system", "bundled"]
 ```
 
 ______________________________________________________________________

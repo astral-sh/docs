@@ -270,10 +270,6 @@ When building source distributions, the uv build backend rewrites `pyproject.tom
 
 uv stores a `uv.lock` file alongside each installed tool and reuses it for subsequent installations and upgrades. The lockfile records the tool's resolved dependencies and also provides the dependency information used by `uv tool audit`.
 
-### [`venv-redirect-files`](#venv-redirect-files)
-
-uv supports `.venv` redirect files ([PEP 832](https://peps.python.org/pep-0832/)). Enabling this feature silences the preview warning.
-
 ### [`venv-safe-clear`](#venv-safe-clear)
 
 The `uv venv --clear` option refuses to clear a directory that does not contain a `pyvenv.cfg` file. This helps avoid removing unrelated files when the target is not a virtual environment; use `--force` to explicitly allow clearing such a directory.
