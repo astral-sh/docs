@@ -22,7 +22,7 @@ pyproject.toml
 
 ```
 [build-system]
-requires = ["uv_build>=0.13.16,<0.14"]
+requires = ["uv_build>=0.13.17,<0.14"]
 build-backend = "uv_build"
 ```
 

@@ -44,7 +44,7 @@ User- and system-level configuration files cannot use the `pyproject.toml` forma
 
 If project-, user-, and system-level configuration files are found, the settings will be merged, with project-level configuration taking precedence over the user-level configuration, and user-level configuration taking precedence over the system-level configuration. (If multiple system-level configuration files are found, e.g., at both `/etc/uv/uv.toml` and `$XDG_CONFIG_DIRS/uv/uv.toml`, only the first-discovered file will be used, with XDG taking priority.)
 
-For example, if a string, number, or boolean is present in both the project- and user-level configuration tables, the project-level value will be used, and the user-level value will be ignored. If an array is present in both tables, the arrays will be concatenated, with the project-level settings appearing earlier in the merged array.
+For example, if a string, number, or boolean is present in both the project- and user-level configuration tables, the project-level value will be used, and the user-level value will be ignored. If an array is present in both tables, the arrays are generally concatenated, with the project-level settings appearing earlier in the merged array. For [`tls-ca-store`](../../reference/settings/#tls-ca-store), the project selection replaces the entire user selection so that uv only trusts the requested stores.
 
 Settings provided via environment variables take precedence over persistent configuration, and settings provided via the command line take precedence over both.
 
