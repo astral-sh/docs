@@ -101,8 +101,8 @@
 <script type="application/ld+json">
   {
       
-      "datePublished": "2026-12-16 20:27:33Z",
-      "dateModified": "2026-12-16 20:27:33Z",
+      "datePublished": "2026-12-17 22:18:51Z",
+      "dateModified": "2026-12-17 22:18:51Z",
       
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -3593,7 +3593,7 @@
 Use a variant with a shell, such as the Debian-based image below, so GitLab Runner can execute the
 job's <code>script</code>.</p>
 <div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">variables</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">UV_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.13.17&quot;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">UV_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.14.0&quot;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">PYTHON_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3.12&quot;</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">BASE_LAYER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trixie-slim</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="c1"># GitLab CI creates a separate mountpoint for the build directory,</span>
@@ -3628,16 +3628,16 @@ cache documentation</a> for more details.</p>
 <h2 id="using-uv-pip"><a class="toclink" href="#using-uv-pip">Using <code>uv pip</code></a></h2>
 <p>If using the <code>uv pip</code> interface instead of the uv project interface, uv requires a virtual
 environment by default. To allow installing packages into the system environment, use the <code>--system</code>
-flag on all uv invocations or set the <code>UV_SYSTEM_PYTHON</code> variable.</p>
-<p>The <code>UV_SYSTEM_PYTHON</code> variable can be defined at different scopes. You can read more about
+flag when invoking <code>uv pip</code> or set the <code>UV_PIP_SYSTEM_PYTHON</code> variable.</p>
+<p>The <code>UV_PIP_SYSTEM_PYTHON</code> variable can be defined at different scopes. You can read more about
 how <a href="https://docs.gitlab.com/ee/ci/variables/">variables and their precedence works in GitLab here</a>.</p>
 <p>Opt-in for the entire workflow by defining it at the top level:</p>
 <div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">variables</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">UV_SYSTEM_PYTHON</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">UV_PIP_SYSTEM_PYTHON</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># [...]</span>
 </code></pre></div>
-<p>To opt-out again, the <code>--no-system</code> flag can be used in any uv invocation.</p>
+<p>To opt out for a single invocation, pass <code>--no-system</code>.</p>
 <p>When persisting the cache, you may want to use <code>requirements.txt</code> or <code>pyproject.toml</code> as
 your cache key files instead of <code>uv.lock</code>.</p>
 
@@ -3660,7 +3660,7 @@ your cache key files instead of <code>uv.lock</code>.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 20:27:33 UTC">December 16, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 22:18:51 UTC">December 17, 2026</span>
   </span>
 
     

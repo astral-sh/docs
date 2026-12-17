@@ -101,8 +101,8 @@
 <script type="application/ld+json">
   {
       
-      "datePublished": "2026-12-16 19:04:24Z",
-      "dateModified": "2026-12-16 19:04:24Z",
+      "datePublished": "2026-12-17 16:20:58Z",
+      "dateModified": "2026-12-17 16:20:58Z",
       
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -2158,6 +2158,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ignoring-incorrect-file-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignoring incorrect file sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#requiring-a-hash-algorithm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3739,6 +3750,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ignoring-incorrect-file-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignoring incorrect file sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#requiring-a-hash-algorithm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4057,9 +4079,9 @@ not be recognized.</p>
 <p>In a workspace, a member can reference an index defined in its own <code>pyproject.toml</code> or in the
 workspace root's <code>pyproject.toml</code>. If both define an index with the same name, the member's
 definition takes precedence.</p>
-<p>However, per-index settings such as <code>cache-control</code> and <code>ignore-error-codes</code> are read from
-the workspace configuration. To apply these settings, define the index at the workspace root,
-even if only one member uses it.</p>
+<p>However, per-index settings such as <code>cache-control</code>, <code>ignore-error-codes</code>, and
+<code>ignore-file-sizes</code> are read from the workspace configuration. To apply these settings, define
+the index at the workspace root, even if only one member uses it.</p>
 </div>
 <p>If an index is marked as both <code>default = true</code> and <code>explicit = true</code>, it will be treated as an
 explicit index (i.e., only usable via <code>tool.uv.sources</code>) while also removing PyPI as the default
@@ -4196,44 +4218,56 @@ syntax. For example, to force uv to always revalidate package metadata, set <cod
 that otherwise disable caching, often unintentionally. We typically recommend following PyPI's
 approach to caching headers, i.e., setting <code>api = "max-age=600"</code> and
 <code>files = "max-age=365000000, immutable"</code>.</p>
+<h3 id="ignoring-incorrect-file-sizes"><a class="toclink" href="#ignoring-incorrect-file-sizes">Ignoring incorrect file sizes</a></h3>
+<p>By default, uv stops downloading a wheel or source distribution if it exceeds the size reported by
+the index. If an index reports incorrect sizes, set <code>ignore-file-sizes = true</code> for that index.
+uv will still verify hashes.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">[[tool.uv.index]]</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">ignore-file-sizes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
+<p>When <code>ignore-file-sizes = true</code> is set for an index, uv omits file sizes from that index when
+generating a <code>pylock.toml</code> file.
+The setting does not affect how uv checks sizes when installing from <code>pylock.toml</code>.</p>
 <h3 id="requiring-a-hash-algorithm"><a class="toclink" href="#requiring-a-hash-algorithm">Requiring a hash algorithm</a></h3>
 <p>When an index advertises multiple hashes for a distribution, uv selects a single hash to record in
 the lockfile. To require a specific algorithm for distributions resolved from an index, use the
 <code>hash-algorithm</code> setting:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">[tool.uv]</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">preview-features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;index-hash-algorithm&quot;</span><span class="p">]</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">[[tool.uv.index]]</span>
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;private-index&quot;</span>
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://private-index.com/simple&quot;</span>
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">hash-algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sha256&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">[tool.uv]</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">preview-features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;index-hash-algorithm&quot;</span><span class="p">]</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="k">[[tool.uv.index]]</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;private-index&quot;</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://private-index.com/simple&quot;</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">hash-algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sha256&quot;</span>
 </code></pre></div>
 <p>If a locked distribution does not advertise the required algorithm, uv will fail instead of falling
 back to another hash algorithm.</p>
 <h3 id="configuring-exclude-newer-for-an-index"><a class="toclink" href="#configuring-exclude-newer-for-an-index">Configuring <code>exclude-newer</code> for an index</a></h3>
 <p>If you're using <a href="../resolution/#reproducible-resolutions"><code>exclude-newer</code></a>, you can configure a
 different cutoff for a specific index:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">[[tool.uv.index]]</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">exclude-newer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;7 days&quot;</span>
-</code></pre></div>
-<p>Index-specific values only affect packages served from that index. You can override the cutoff for
-individual packages on that index with <code>exclude-newer-package</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">[[tool.uv.index]]</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
 <a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">exclude-newer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;7 days&quot;</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">exclude-newer-package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Index-specific values only affect packages served from that index. You can override the cutoff for
+individual packages on that index with <code>exclude-newer-package</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">[[tool.uv.index]]</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">exclude-newer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;7 days&quot;</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="n">exclude-newer-package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <p>Package-specific overrides in <code>[tool.uv.exclude-newer-package]</code> or on the command line take
 precedence over index-specific package overrides.</p>
 <p>If an index does not provide <code>upload-time</code> metadata, you can disable the cutoff for that index
 entirely:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">[[tool.uv.index]]</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">exclude-newer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">[[tool.uv.index]]</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://internal.example.com/simple&quot;</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="n">exclude-newer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
 <h2 id="flat-indexes"><a class="toclink" href="#flat-indexes">"Flat" indexes</a></h2>
 <p>By default, <code>[[tool.uv.index]]</code> entries are assumed to be PyPI-style registries that implement the
@@ -4241,10 +4275,10 @@ entirely:</p>
 indexes, which are local directories or HTML pages that contain flat lists of wheels and source
 distributions. In pip, such indexes are specified using the <code>--find-links</code> option.</p>
 <p>To define a flat index in your <code>pyproject.toml</code>, use the <code>format = "flat"</code> option:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">[[tool.uv.index]]</span>
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example&quot;</span>
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/path/to/directory&quot;</span>
-<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;flat&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">[[tool.uv.index]]</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example&quot;</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/path/to/directory&quot;</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;flat&quot;</span>
 </code></pre></div>
 <p>Flat indexes support the same feature set as Simple Repository API indexes (e.g.,
 <code>explicit = true</code>); you can also pin a package to a flat index using <code>tool.uv.sources</code>.</p>
@@ -4284,7 +4318,7 @@ entries, with <code>default = true</code> enabled for the former. In that contex
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 19:04:24 UTC">December 16, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 16:20:58 UTC">December 17, 2026</span>
   </span>
 
     

@@ -314,19 +314,13 @@ The directory in which to install uv using the standalone installer and `self up
 
 added in `0.8.14`
 
-Equivalent to the `--isolated` command-line argument. If set, uv will avoid discovering a `pyproject.toml` or `uv.toml` file.
+Use an isolated virtual environment for commands that support `--isolated`, such as `uv run`, `uv check`, and `uv tool run`.
 
 ### [`UV_KEYRING_PROVIDER`](#uv_keyring_provider)
 
 added in `0.1.19`
 
 Equivalent to the `--keyring-provider` command-line argument. If set, uv will use this value as the keyring provider.
-
-### [`UV_LEGACY_TAR_BACKEND`](#uv_legacy_tar_backend)
-
-added in `0.13.0`
-
-Use the legacy backend to read and write tar archives. Set to a true value (e.g., `1`) to enable this compatibility fallback.
 
 ### [`UV_LIBC`](#uv_libc)
 
@@ -383,14 +377,6 @@ Defaults to the OSV API endpoint (`https://api.osv.dev/`).
 added in `0.6.8`
 
 Require use of uv-managed Python versions.
-
-### [`UV_NATIVE_TLS`](#uv_native_tls)
-
-added in `0.1.19`
-
-Equivalent to the `--native-tls` command-line argument. If set to `true`, uv will load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates.
-
-This variable is deprecated. Replace `UV_NATIVE_TLS=true` with `UV_TLS_CA_STORE=system` and `UV_NATIVE_TLS=false` with `UV_TLS_CA_STORE=bundled`.
 
 ### [`UV_NO_BINARY`](#uv_no_binary)
 
@@ -571,6 +557,14 @@ Equivalent to the `--offline` command-line argument. If set, uv will disable net
 added in `0.2.22`
 
 Equivalent to the `--overrides` command-line argument. If set, uv will use this file as the overrides file. Uses space-separated list of files.
+
+### [`UV_PIP_SYSTEM_PYTHON`](#uv_pip_system_python)
+
+added in `0.14.0`
+
+Equivalent to the `--system` command-line argument. If set to `true`, uv will skip virtual environments when looking for a Python interpreter in `uv pip` and `uv python find`.
+
+WARNING: `UV_PIP_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI) or containerized environments and should be used with caution, as modifying the system Python can lead to unexpected behavior.
 
 ### [`UV_PRERELEASE`](#uv_prerelease)
 
@@ -866,21 +860,21 @@ Unlike the normal `RUST_MIN_STACK` semantics, this can affect main thread stack 
 
 added in `0.11.0`
 
-Equivalent to the `--system-certs` command-line argument. If set to `true`, uv will load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates.
+Equivalent to the `--system-certs` command-line argument. Set to `1` to use the system certificate store or `0` to use the bundled Mozilla roots.
 
 ### [`UV_SYSTEM_PYTHON`](#uv_system_python)
 
 added in `0.1.18`
 
-Equivalent to the `--system` command-line argument. If set to `true`, uv will use the first Python interpreter found in the system `PATH`.
-
-WARNING: `UV_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI) or containerized environments and should be used with caution, as modifying the system Python can lead to unexpected behavior.
+Deprecated alias for `UV_PIP_SYSTEM_PYTHON`. Only used when `UV_PIP_SYSTEM_PYTHON` is unset.
 
 ### [`UV_TLS_CA_STORE`](#uv_tls_ca_store)
 
 added in `0.13.17`
 
 Equivalent to the `--tls-ca-store` command-line argument. Set to `system` to use the system store or `bundled` to use the bundled Mozilla roots. Both `webpki` and `mozilla` are aliases for `bundled`.
+
+On macOS and Windows, uv uses the system store by default. On Linux, uv uses bundled Mozilla roots by default. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, set `UV_TLS_CA_STORE=system,bundled`. Use this combination with caution, as it can restore trust in roots removed from the system store.
 

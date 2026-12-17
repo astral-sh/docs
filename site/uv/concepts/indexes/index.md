@@ -199,7 +199,7 @@ Note
 
 In a workspace, a member can reference an index defined in its own `pyproject.toml` or in the workspace root's `pyproject.toml`. If both define an index with the same name, the member's definition takes precedence.
 
-However, per-index settings such as `cache-control` and `ignore-error-codes` are read from the workspace configuration. To apply these settings, define the index at the workspace root, even if only one member uses it.
+However, per-index settings such as `cache-control`, `ignore-error-codes`, and `ignore-file-sizes` are read from the workspace configuration. To apply these settings, define the index at the workspace root, even if only one member uses it.
 
 If an index is marked as both `default = true` and `explicit = true`, it will be treated as an explicit index (i.e., only usable via `tool.uv.sources`) while also removing PyPI as the default index.
 
@@ -336,6 +336,19 @@ cache-control = { api = "no-cache" }
 ```
 
 This setting is most commonly used to override the default cache control headers for private indexes that otherwise disable caching, often unintentionally. We typically recommend following PyPI's approach to caching headers, i.e., setting `api = "max-age=600"` and `files = "max-age=365000000, immutable"`.
+
+### [Ignoring incorrect file sizes](#ignoring-incorrect-file-sizes)
+
+By default, uv stops downloading a wheel or source distribution if it exceeds the size reported by the index. If an index reports incorrect sizes, set `ignore-file-sizes = true` for that index. uv will still verify hashes.
+
+```
+[[tool.uv.index]]
+name = "internal"
+url = "https://internal.example.com/simple"
+ignore-file-sizes = true
+```
+
+When `ignore-file-sizes = true` is set for an index, uv omits file sizes from that index when generating a `pylock.toml` file. The setting does not affect how uv checks sizes when installing from `pylock.toml`.
 
 ### [Requiring a hash algorithm](#requiring-a-hash-algorithm)
 

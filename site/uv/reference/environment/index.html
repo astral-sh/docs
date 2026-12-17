@@ -3333,17 +3333,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uv_legacy_tar_backend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        UV_LEGACY_TAR_BACKEND
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#uv_libc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3425,17 +3414,6 @@
     <span class="md-ellipsis">
       
         UV_MANAGED_PYTHON
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#uv_native_tls" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        UV_NATIVE_TLS
       
     </span>
   </a>
@@ -3766,6 +3744,17 @@
     <span class="md-ellipsis">
       
         UV_OVERRIDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_pip_system_python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PIP_SYSTEM_PYTHON
       
     </span>
   </a>
@@ -6311,17 +6300,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uv_legacy_tar_backend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        UV_LEGACY_TAR_BACKEND
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#uv_libc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6403,17 +6381,6 @@
     <span class="md-ellipsis">
       
         UV_MANAGED_PYTHON
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#uv_native_tls" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        UV_NATIVE_TLS
       
     </span>
   </a>
@@ -6744,6 +6711,17 @@
     <span class="md-ellipsis">
       
         UV_OVERRIDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv_pip_system_python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UV_PIP_SYSTEM_PYTHON
       
     </span>
   </a>
@@ -8398,16 +8376,12 @@ in lieu of the default GitHub URL.</p>
 Defaults to <code>~/.local/bin</code>.</p>
 <h3 id="uv_isolated"><a class="toclink" href="#uv_isolated"><code>UV_ISOLATED</code></a></h3>
 <p><small class="added-in">added in <code>0.8.14</code></small></p>
-<p>Equivalent to the <code>--isolated</code> command-line argument. If set, uv will avoid discovering
-a <code>pyproject.toml</code> or <code>uv.toml</code> file.</p>
+<p>Use an isolated virtual environment for commands that support <code>--isolated</code>, such as
+<code>uv run</code>, <code>uv check</code>, and <code>uv tool run</code>.</p>
 <h3 id="uv_keyring_provider"><a class="toclink" href="#uv_keyring_provider"><code>UV_KEYRING_PROVIDER</code></a></h3>
 <p><small class="added-in">added in <code>0.1.19</code></small></p>
 <p>Equivalent to the <code>--keyring-provider</code> command-line argument. If set, uv
 will use this value as the keyring provider.</p>
-<h3 id="uv_legacy_tar_backend"><a class="toclink" href="#uv_legacy_tar_backend"><code>UV_LEGACY_TAR_BACKEND</code></a></h3>
-<p><small class="added-in">added in <code>0.13.0</code></small></p>
-<p>Use the legacy backend to read and write tar archives.
-Set to a true value (e.g., <code>1</code>) to enable this compatibility fallback.</p>
 <h3 id="uv_libc"><a class="toclink" href="#uv_libc"><code>UV_LIBC</code></a></h3>
 <p><small class="added-in">added in <code>0.7.22</code></small></p>
 <p>Overrides the environment-determined libc on linux systems when filling in the current platform
@@ -8441,13 +8415,6 @@ malware advisories after every lockfile sync. Set this variable to <code>0</code
 <h3 id="uv_managed_python"><a class="toclink" href="#uv_managed_python"><code>UV_MANAGED_PYTHON</code></a></h3>
 <p><small class="added-in">added in <code>0.6.8</code></small></p>
 <p>Require use of uv-managed Python versions.</p>
-<h3 id="uv_native_tls"><a class="toclink" href="#uv_native_tls"><code>UV_NATIVE_TLS</code></a></h3>
-<p><small class="added-in">added in <code>0.1.19</code></small></p>
-<p>Equivalent to the <code>--native-tls</code> command-line argument. If set to <code>true</code>, uv will
-load TLS certificates from the platform's native certificate store instead of the
-bundled Mozilla root certificates.</p>
-<p>This variable is deprecated. Replace <code>UV_NATIVE_TLS=true</code> with <code>UV_TLS_CA_STORE=system</code>
-and <code>UV_NATIVE_TLS=false</code> with <code>UV_TLS_CA_STORE=bundled</code>.</p>
 <h3 id="uv_no_binary"><a class="toclink" href="#uv_no_binary"><code>UV_NO_BINARY</code></a></h3>
 <p><small class="added-in">added in <code>0.5.30</code></small></p>
 <p>Equivalent to the <code>--no-binary</code> command-line argument. If set, uv will install
@@ -8567,6 +8534,14 @@ the environment.</p>
 <p><small class="added-in">added in <code>0.2.22</code></small></p>
 <p>Equivalent to the <code>--overrides</code> command-line argument. If set, uv will use this file
 as the overrides file. Uses space-separated list of files.</p>
+<h3 id="uv_pip_system_python"><a class="toclink" href="#uv_pip_system_python"><code>UV_PIP_SYSTEM_PYTHON</code></a></h3>
+<p><small class="added-in">added in <code>0.14.0</code></small></p>
+<p>Equivalent to the <code>--system</code> command-line argument. If set to <code>true</code>, uv will
+skip virtual environments when looking for a Python interpreter in <code>uv pip</code> and
+<code>uv python find</code>.</p>
+<p>WARNING: <code>UV_PIP_SYSTEM_PYTHON=true</code> is intended for use in continuous integration (CI)
+or containerized environments and should be used with caution, as modifying the system
+Python can lead to unexpected behavior.</p>
 <h3 id="uv_prerelease"><a class="toclink" href="#uv_prerelease"><code>UV_PRERELEASE</code></a></h3>
 <p><small class="added-in">added in <code>0.1.16</code></small></p>
 <p>Equivalent to the <code>--prerelease</code> command-line argument. For example, if set to
@@ -8763,21 +8738,19 @@ the fact that Windows' real main thread is only 1MB. That thread has size
 <code>max(UV_STACK_SIZE, 1MB)</code>.</p>
 <h3 id="uv_system_certs"><a class="toclink" href="#uv_system_certs"><code>UV_SYSTEM_CERTS</code></a></h3>
 <p><small class="added-in">added in <code>0.11.0</code></small></p>
-<p>Equivalent to the <code>--system-certs</code> command-line argument. If set to <code>true</code>, uv will
-load TLS certificates from the platform's native certificate store instead of the
-bundled Mozilla root certificates.</p>
+<p>Equivalent to the <code>--system-certs</code> command-line argument. Set to <code>1</code> to use the system
+certificate store or <code>0</code> to use the bundled Mozilla roots.</p>
 <h3 id="uv_system_python"><a class="toclink" href="#uv_system_python"><code>UV_SYSTEM_PYTHON</code></a></h3>
 <p><small class="added-in">added in <code>0.1.18</code></small></p>
-<p>Equivalent to the <code>--system</code> command-line argument. If set to <code>true</code>, uv will
-use the first Python interpreter found in the system <code>PATH</code>.</p>
-<p>WARNING: <code>UV_SYSTEM_PYTHON=true</code> is intended for use in continuous integration (CI)
-or containerized environments and should be used with caution, as modifying the system
-Python can lead to unexpected behavior.</p>
+<p>Deprecated alias for <code>UV_PIP_SYSTEM_PYTHON</code>. Only used when <code>UV_PIP_SYSTEM_PYTHON</code> is unset.</p>
 <h3 id="uv_tls_ca_store"><a class="toclink" href="#uv_tls_ca_store"><code>UV_TLS_CA_STORE</code></a></h3>
 <p><small class="added-in">added in <code>0.13.17</code></small></p>
 <p>Equivalent to the <code>--tls-ca-store</code> command-line argument. Set to <code>system</code> to use the
 system store or <code>bundled</code> to use the bundled Mozilla roots. Both <code>webpki</code> and <code>mozilla</code>
 are aliases for <code>bundled</code>.</p>
+<p>On macOS and Windows, uv uses the system store by default. On Linux, uv uses bundled
+Mozilla roots by default. A future release will prefer the system store on Linux.
+To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
 <p>To trust both stores, set <code>UV_TLS_CA_STORE=system,bundled</code>. Use this combination with
 caution, as it can restore trust in roots removed from the system store.</p>
 <p>This variable takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified

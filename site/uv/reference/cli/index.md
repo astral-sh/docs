@@ -223,9 +223,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-auth-login--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -392,9 +392,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-auth-logout--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -553,9 +553,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-auth-token--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -716,9 +716,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-auth-dir--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -1073,6 +1073,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-run--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-run--no-build) : Don't build source distributions.
 
 ```
@@ -1099,6 +1103,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-run--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -1387,9 +1393,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-run--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -1697,9 +1703,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-init--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -2050,6 +2056,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-add--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-add--no-build) : Don't build source distributions.
 
 ```
@@ -2076,6 +2086,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-add--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -2291,9 +2303,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-add--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -2602,6 +2614,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-remove--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-remove--no-build) : Don't build source distributions.
 
 ```
@@ -2628,6 +2644,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-remove--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -2781,9 +2799,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-remove--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -3094,6 +3112,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-version--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-version--no-build) : Don't build source distributions.
 
 ```
@@ -3120,6 +3142,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-version--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -3282,9 +3306,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-version--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -3633,6 +3657,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-sync--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-sync--no-build) : Don't build source distributions.
 
 ```
@@ -3659,6 +3687,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-sync--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -3980,9 +4010,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-sync--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -4259,6 +4289,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-lock--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-lock--no-build) : Don't build source distributions.
 
 ```
@@ -4285,6 +4319,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-lock--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -4434,9 +4470,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-lock--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -4757,6 +4793,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-export--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-export--no-build) : Don't build source distributions.
 
 ```
@@ -4783,6 +4823,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-export--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -5032,9 +5074,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-export--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -5330,6 +5372,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-tree--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-tree--no-build) : Don't build source distributions.
 
 ```
@@ -5356,6 +5402,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-tree--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -5615,9 +5663,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tree--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -5824,9 +5872,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-format--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -6151,6 +6199,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-check--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-check--no-build) : Don't build source distributions.
 
 ```
@@ -6177,6 +6229,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-check--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -6394,9 +6448,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-check--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -6691,6 +6745,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-audit--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-audit--no-build) : Don't build source distributions.
 
 ```
@@ -6717,6 +6775,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-audit--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -6986,9 +7046,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-audit--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -7323,6 +7383,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-tool-run--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-tool-run--no-build) : Don't build source distributions.
 
 ```
@@ -7349,6 +7413,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-tool-run--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -7564,9 +7630,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-run--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -7946,6 +8012,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-tool-install--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-tool-install--no-build) : Don't build source distributions.
 
 ```
@@ -7972,6 +8042,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-tool-install--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -8185,9 +8257,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-install--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -8537,6 +8609,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-tool-upgrade--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-tool-upgrade--no-build) : Don't build source distributions.
 
 ```
@@ -8563,6 +8639,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-tool-upgrade--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -8764,9 +8842,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-upgrade--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -8957,9 +9035,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-list--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -9164,9 +9242,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-audit--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -9325,9 +9403,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-uninstall--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -9486,9 +9564,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-update-shell--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -9664,9 +9742,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-tool-dir--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -9944,9 +10022,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-list--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -10211,9 +10289,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-install--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -10456,9 +10534,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-upgrade--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -10634,14 +10712,12 @@ When enabled, the output path will be canonicalized, resolving any symlinks.
 
 [`--show-version`](#uv-python-find--show-version) : Show the Python version that would be used instead of the path to the interpreter
 
-[`--system`](#uv-python-find--system) : Only find system Python interpreters.
+[`--system`](#uv-python-find--system) : Only find system Python interpreters [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 By default, uv will report the first Python interpreter it would use, including those in an active virtual environment or a virtual environment in the current working directory or any parent directory.
 
 The `--system` option instructs uv to skip virtual environment Python interpreters and restrict its search to the system path.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-python-find--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -10653,9 +10729,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-find--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -10854,9 +10930,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-pin--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -11027,9 +11103,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-dir--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -11198,9 +11274,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-uninstall--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -11359,9 +11435,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-python-update-shell--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -11821,7 +11897,7 @@ When disabled, uv will only use locally cached data and locally available files.
 ```
 When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.
 
-Multiple packages may be provided. Disable binaries for all packages with `:all:`. Clear previously specified packages with `:none:`.
+Multiple packages may be provided. Require wheels for all packages with `:all:`. Clear previously specified packages with `:none:`.
 ```
 
 [`--output-file`](#uv-pip-compile--output-file), `-o` *output-file* : Write the compiled requirements to the given `requirements.txt` or `pylock.toml` file.
@@ -11997,12 +12073,10 @@ Possible values:
 - `lowest-direct`: Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies
 ```
 
-[`--system`](#uv-pip-compile--system) : Install packages into the system Python environment.
+[`--system`](#uv-pip-compile--system) : Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 By default, uv uses the virtual environment in the current working directory or any parent directory, falling back to searching for a Python executable in `PATH`. The `--system` option instructs uv to avoid using a virtual environment Python and restrict its search to the system path.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-compile--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -12014,9 +12088,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-compile--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -12476,7 +12550,7 @@ When disabled, uv will only use locally cached data and locally available files.
 ```
 When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.
 
-Multiple packages may be provided. Disable binaries for all packages with `:all:`. Clear previously specified packages with `:none:`.
+Multiple packages may be provided. Require wheels for all packages with `:all:`. Clear previously specified packages with `:none:`.
 ```
 
 [`--output-format`](#uv-pip-sync--output-format) *output-format* : Select the output format.
@@ -12636,14 +12710,12 @@ May also be set with the `UV_REQUIRE_HASHES` environment variable.
 
 [`--strict`](#uv-pip-sync--strict) : Validate the Python environment after completing the installation, to detect packages with missing dependencies or other issues
 
-[`--system`](#uv-pip-sync--system) : Install packages into the system Python environment.
+[`--system`](#uv-pip-sync--system) : Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 By default, uv installs into the virtual environment in the current working directory or any parent directory. The `--system` option instructs uv to instead use the first Python found in the system `PATH`.
 
 WARNING: `--system` is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-sync--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -12661,9 +12733,9 @@ Unlike other install operations, this command does not require discovery of an e
 [`--tls-ca-store`](#uv-pip-sync--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -13148,7 +13220,7 @@ When disabled, uv will only use locally cached data and locally available files.
 ```
 When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.
 
-Multiple packages may be provided. Disable binaries for all packages with `:all:`. Clear previously specified packages with `:none:`.
+Multiple packages may be provided. Require wheels for all packages with `:all:`. Clear previously specified packages with `:none:`.
 ```
 
 [`--output-format`](#uv-pip-install--output-format) *output-format* : Select the output format.
@@ -13364,14 +13436,12 @@ Possible values:
 
 [`--strict`](#uv-pip-install--strict) : Validate the Python environment after completing the installation, to detect packages with missing dependencies or other issues
 
-[`--system`](#uv-pip-install--system) : Install packages into the system Python environment.
+[`--system`](#uv-pip-install--system) : Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 By default, uv installs into the virtual environment in the current working directory or any parent directory. The `--system` option instructs uv to instead use the first Python found in the system `PATH`.
 
 WARNING: `--system` is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-install--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -13389,9 +13459,9 @@ Unlike other install operations, this command does not require discovery of an e
 [`--tls-ca-store`](#uv-pip-install--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -13665,14 +13735,12 @@ Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will w
 The following formats are supported: `requirements.txt`, `.py` files with inline metadata, `pylock.toml`, `pyproject.toml`, `setup.py`, and `setup.cfg`.
 ```
 
-[`--system`](#uv-pip-uninstall--system) : Use the system Python to uninstall packages.
+[`--system`](#uv-pip-uninstall--system) : Use the system Python to uninstall packages [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 By default, uv uninstalls from the virtual environment in the current working directory or any parent directory. The `--system` option instructs uv to instead use the first Python found in the system `PATH`.
 
 WARNING: `--system` is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-uninstall--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -13686,9 +13754,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-uninstall--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -13859,14 +13927,12 @@ Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will w
 
 [`--strict`](#uv-pip-freeze--strict) : Validate the Python environment, to detect packages with missing dependencies and other issues
 
-[`--system`](#uv-pip-freeze--system) : List packages in the system Python environment.
+[`--system`](#uv-pip-freeze--system) : List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 Disables discovery of virtual environments.
 
 See [uv python](#uv-python) for details on Python discovery.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-freeze--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -13880,9 +13946,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-freeze--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -14182,14 +14248,12 @@ Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will w
 
 [`--strict`](#uv-pip-list--strict) : Validate the Python environment, to detect packages with missing dependencies and other issues
 
-[`--system`](#uv-pip-list--system) : List packages in the system Python environment.
+[`--system`](#uv-pip-list--system) : List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 Disables discovery of virtual environments.
 
 See [uv python](#uv-python) for details on Python discovery.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-list--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -14203,9 +14267,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-list--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -14376,14 +14440,12 @@ Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will w
 
 [`--strict`](#uv-pip-show--strict) : Validate the Python environment, to detect packages with missing dependencies and other issues
 
-[`--system`](#uv-pip-show--system) : Show a package in the system Python environment.
+[`--system`](#uv-pip-show--system) : Show a package in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 Disables discovery of virtual environments.
 
 See [uv python](#uv-python) for details on Python discovery.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-show--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -14397,9 +14459,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-show--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -14693,14 +14755,12 @@ Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will w
 
 [`--strict`](#uv-pip-tree--strict) : Validate the Python environment, to detect packages with missing dependencies and other issues
 
-[`--system`](#uv-pip-tree--system) : List packages in the system Python environment.
+[`--system`](#uv-pip-tree--system) : List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 Disables discovery of virtual environments.
 
 See [uv python](#uv-python) for details on Python discovery.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-tree--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -14712,9 +14772,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-tree--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -14945,14 +15005,12 @@ By default, the installed packages are checked against the version of the curren
 Repeating this option, e.g., `-qq`, will enable a silent mode in which uv will write no output to stdout.
 ```
 
-[`--system`](#uv-pip-check--system) : Check packages in the system Python environment.
+[`--system`](#uv-pip-check--system) : Check packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
 
 ```
 Disables discovery of virtual environments.
 
 See [uv python](#uv-python) for details on Python discovery.
-
-May also be set with the `UV_SYSTEM_PYTHON` environment variable.
 ```
 
 [`--system-certs`](#uv-pip-check--system-certs) : Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
@@ -14964,9 +15022,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-pip-check--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -15343,9 +15401,9 @@ Unlike `pip`, when a virtual environment is created with `--system-site-packages
 [`--tls-ca-store`](#uv-venv--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -15630,6 +15688,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-build--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-build--no-build) : Don't build source distributions.
 
 ```
@@ -15658,6 +15720,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-build--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -15845,9 +15909,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-build--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -16091,9 +16155,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-publish--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -16408,6 +16472,10 @@ May also be set with the `UV_NO_BINARY` environment variable.
 
 [`--no-binary-package`](#uv-workspace-metadata--no-binary-package) *no-binary-package* : Don't install pre-built wheels for a specific package \[env: `UV_NO_BINARY_PACKAGE`=\]
 
+```
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
+```
+
 [`--no-build`](#uv-workspace-metadata--no-build) : Don't build source distributions.
 
 ```
@@ -16434,6 +16502,8 @@ Assumes that the packages' build dependencies specified by PEP 518 are already i
 
 ```
 First-party packages, such as projects in the workspace, will still be built.
+
+Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line.
 ```
 
 [`--no-cache`](#uv-workspace-metadata--no-cache), `--no-cache-dir`, `-n` : Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
@@ -16597,9 +16667,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-workspace-metadata--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -16764,9 +16834,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-workspace-dir--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -16925,9 +16995,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-workspace-list--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17033,10 +17103,10 @@ See `--project` to only change the project root directory.
 May also be set with the `UV_WORKING_DIR` environment variable.
 ```
 
-[`--force`](#uv-cache-clean--force) : Force removal of the cache, ignoring in-use checks.
+[`--force`](#uv-cache-clean--force) : Proceed without waiting for the cache lock or checking `CACHEDIR.TAG`.
 
 ```
-By default, `uv cache clean` will block until no process is reading the cache. When `--force` is used, `uv cache clean` will proceed without taking a lock.
+By default, `uv cache clean` waits for other processes to finish using the cache and requires a valid `CACHEDIR.TAG` file before removing contents from a nonempty directory.
 ```
 
 [`--help`](#uv-cache-clean--help), `-h` : Display the concise help for this command
@@ -17110,9 +17180,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-cache-clean--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17202,10 +17272,10 @@ See `--project` to only change the project root directory.
 May also be set with the `UV_WORKING_DIR` environment variable.
 ```
 
-[`--force`](#uv-cache-prune--force) : Force removal of the cache, ignoring in-use checks.
+[`--force`](#uv-cache-prune--force) : Proceed without waiting for the cache lock or checking `CACHEDIR.TAG`.
 
 ```
-By default, `uv cache prune` will block until no process is reading the cache. When `--force` is used, `uv cache prune` will proceed without taking a lock.
+By default, `uv cache prune` waits for other processes to finish using the cache and requires a valid `CACHEDIR.TAG` file before removing contents from a nonempty directory.
 ```
 
 [`--help`](#uv-cache-prune--help), `-h` : Display the concise help for this command
@@ -17279,9 +17349,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-cache-prune--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17442,9 +17512,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-cache-dir--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17613,9 +17683,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-cache-size--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17790,9 +17860,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-self-update--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -17955,9 +18025,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-self-version--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -18048,9 +18118,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-generate-shell-completion--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 
@@ -18203,9 +18273,9 @@ Equivalent to `--tls-ca-store system`. Use `--tls-ca-store bundled` for the Mozi
 [`--tls-ca-store`](#uv-help--tls-ca-store) *store* : Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
 
 ```
-By default, uv uses bundled Mozilla root certificates (`bundled`). These let uv verify HTTPS connections even in minimal containers without a system CA store.
+Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.
 
-Use `system` to trust root certificates in the system store, such as those installed by your organization for a corporate proxy.
+On Linux, uv uses bundled Mozilla root certificates (`bundled`) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the `system-certs-default` preview feature.
 
 To trust both stores, separate them with a comma (`--tls-ca-store system,bundled`). Use this combination with caution, as it can restore trust in roots removed from the system store.
 

@@ -2563,17 +2563,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#content-addressed-cache" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        content-addressed-cache
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#detect-module-conflicts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2688,6 +2677,17 @@
     <span class="md-ellipsis">
       
         json-output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-date-exclude-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        local-date-exclude-newer
       
     </span>
   </a>
@@ -2930,6 +2930,17 @@
     <span class="md-ellipsis">
       
         special-conda-env-names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-certs-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        system-certs-default
       
     </span>
   </a>
@@ -4321,17 +4332,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#content-addressed-cache" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        content-addressed-cache
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#detect-module-conflicts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4446,6 +4446,17 @@
     <span class="md-ellipsis">
       
         json-output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-date-exclude-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        local-date-exclude-newer
       
     </span>
   </a>
@@ -4688,6 +4699,17 @@
     <span class="md-ellipsis">
       
         special-conda-env-names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-certs-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        system-certs-default
       
     </span>
   </a>
@@ -4985,10 +5007,6 @@ selected with <code>--active</code> are not centralized.</p>
 <p>The <code>uv check</code> command runs Python type checking with ty. It uses the project's environment
 to resolve imports and can synchronize that environment before checking; enabling this
 feature silences the preview warning.</p>
-<h3 id="content-addressed-cache"><a class="toclink" href="#content-addressed-cache"><code>content-addressed-cache</code></a></h3>
-<p>uv identifies cached wheel archives by a digest of their contents. Matching archive contents
-can share a cache entry, reducing duplication when the same wheel contents are encountered
-more than once.</p>
 <h3 id="detect-module-conflicts"><a class="toclink" href="#detect-module-conflicts"><code>detect-module-conflicts</code></a></h3>
 <p>uv warns when multiple packages install conflicting Python modules into the same
 environment. These conflicts can cause imports to depend on installation order, even when
@@ -5041,6 +5059,10 @@ project, pass the target directory as a positional argument, such as <code>uv in
 <p>Commands that support <code>--output-format json</code>, such as <code>uv tree</code>, can produce
 machine-readable output for use by other tools. The JSON schemas are experimental and may
 change without warning; enabling this feature silences the preview warning.</p>
+<h3 id="local-date-exclude-newer"><a class="toclink" href="#local-date-exclude-newer"><code>local-date-exclude-newer</code></a></h3>
+<p>In configuration files, <code>exclude-newer</code> and <code>exclude-newer-package</code> reject dates and
+datetimes without a UTC offset. The command line and <code>UV_EXCLUDE_NEWER</code> still accept
+local dates and use the system time zone.</p>
 <h3 id="lock-without-metadata"><a class="toclink" href="#lock-without-metadata"><code>lock-without-metadata</code></a></h3>
 <p>uv omits the <code>package.metadata</code> tables from <code>uv.lock</code>, except for remote URL and Git
 dependencies. Their metadata is retained so uv can check whether those sources are requested
@@ -5137,6 +5159,8 @@ consumed by software inventory and security tools.</p>
 <p>Conda environments named <code>base</code> or <code>root</code> are classified using their paths, like other named
 environments. The name alone does not cause uv to treat a user-created environment as the
 base Conda installation.</p>
+<h3 id="system-certs-default"><a class="toclink" href="#system-certs-default"><code>system-certs-default</code></a></h3>
+<p>Enables <a href="../authentication/certificates/">system certificates</a> by default on Linux.</p>
 <h3 id="target-workspace-discovery"><a class="toclink" href="#target-workspace-discovery"><code>target-workspace-discovery</code></a></h3>
 <p>For a local <code>uv run</code> target, uv starts project and workspace discovery from the directory
 containing the target instead of the current working directory. This feature takes effect

@@ -101,8 +101,8 @@
 <script type="application/ld+json">
   {
       
-      "datePublished": "2026-12-16 20:20:32Z",
-      "dateModified": "2026-12-16 20:20:32Z",
+      "datePublished": "2026-12-17 16:49:08Z",
+      "dateModified": "2026-12-17 16:49:08Z",
       
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -3624,7 +3624,15 @@ Rust, with <a href="https://github.com/aws/aws-lc-rs"><code>aws-lc-rs</code></a>
 </ul>
 <h2 id="certificate-authority-stores"><a class="toclink" href="#certificate-authority-stores">Certificate authority stores</a></h2>
 <p>A certificate authority (CA) store contains the root certificates that uv trusts when verifying
-a server's TLS certificate. By default, uv uses a bundled set of Mozilla root certificates.</p>
+a server's TLS certificate.</p>
+<p>On macOS and Windows, uv uses the system certificate store by default. On Linux, uv uses
+bundled Mozilla root certificates by default.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A future release will prefer the system store on Linux. Use the
+<a href="../../preview/#system-certs-default"><code>system-certs-default</code></a> preview feature to change
+the default now.</p>
+</div>
 <p>To choose which stores uv trusts, use
 <a href="../../../reference/cli/#uv-sync--tls-ca-store"><code>--tls-ca-store</code></a>, set
 <a href="../../../reference/environment/#uv_tls_ca_store"><code>UV_TLS_CA_STORE</code></a>, or configure
@@ -3650,6 +3658,15 @@ You cannot combine <code>--tls-ca-store</code> with <code>--system-certs</code> 
 In the environment, <code>UV_TLS_CA_STORE</code> takes precedence over <code>UV_SYSTEM_CERTS</code>. Within a
 configuration file, <code>tls-ca-store</code> takes precedence over <code>system-certs</code>.
 <a href="#custom-certificates">Custom certificates</a> override the selected stores.</p>
+<p>To trust only bundled roots, use <code>--tls-ca-store bundled</code>, set <code>UV_TLS_CA_STORE=bundled</code>, or
+configure <code>tls-ca-store = "bundled"</code> in <code>uv.toml</code>. The older <code>--no-system-certs</code>,
+<code>UV_SYSTEM_CERTS=false</code>, and <code>system-certs = false</code> options have the same effect.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you only select <code>system</code> on Linux, uv does not fall back to bundled roots when the CA
+store is missing. Install <code>ca-certificates</code> or select <code>bundled</code>. See
+<a href="../../../guides/integration/docker/#tls-certificates">TLS certificates in Docker</a>.</p>
+</div>
 <p>When using the system store, uv relies on
 <a href="https://github.com/rustls/rustls-platform-verifier"><code>rustls-platform-verifier</code></a>. On macOS and
 Windows, it delegates certificate verification to the operating system. On Linux, it loads the
@@ -3714,7 +3731,7 @@ security risks due to the lack of certificate verification.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 20:20:32 UTC">December 16, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 16:49:08 UTC">December 17, 2026</span>
   </span>
 
     

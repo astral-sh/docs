@@ -294,9 +294,9 @@ uv cache clean
 
 ## [Using `uv pip`](#using-uv-pip)
 
-If using the `uv pip` interface instead of the uv project interface, uv requires a virtual environment by default. To allow installing packages into the system environment, use the `--system` flag on all `uv` invocations or set the `UV_SYSTEM_PYTHON` variable.
+If using the `uv pip` interface instead of the uv project interface, uv requires a virtual environment by default. To allow installing packages into the system environment, use the `--system` flag when invoking `uv pip` or set the `UV_PIP_SYSTEM_PYTHON` variable.
 
-The `UV_SYSTEM_PYTHON` variable can be defined at different scopes.
+The `UV_PIP_SYSTEM_PYTHON` variable can be defined at different scopes.
 
 Opt-in for the entire workflow by defining it at the top level:
 
@@ -304,7 +304,7 @@ example.yml
 
 ```
 env:
-  UV_SYSTEM_PYTHON: 1
+  UV_PIP_SYSTEM_PYTHON: 1
 
 jobs: ...
 ```
@@ -317,7 +317,7 @@ example.yml
 jobs:
   install_job:
     env:
-      UV_SYSTEM_PYTHON: 1
+      UV_PIP_SYSTEM_PYTHON: 1
     ...
 ```
 
@@ -330,10 +330,10 @@ steps:
   - name: Install requirements
     run: uv pip install -r requirements.txt
     env:
-      UV_SYSTEM_PYTHON: 1
+      UV_PIP_SYSTEM_PYTHON: 1
 ```
 
-To opt-out again, the `--no-system` flag can be used in any uv invocation.
+To opt out for a single invocation, pass `--no-system`.
 
 ## [Private repos](#private-repos)
 
