@@ -1025,9 +1025,18 @@ obtain with a working rule implementation and doesn't need to be present in the 
 <li>
 <p>A draft of the rule documentation with the following sections:</p>
 <ul>
-<li>"What it does": a one line description of what the rule checks</li>
-<li>"Why is this bad?": a longer explanation of the pattern flagged by the rule and why it causes problems in real projects</li>
-<li>"Example": a code example showing the problematic code, as well as a code block showing the fixed code</li>
+<li>
+<p>"What it does": a one line description of what the rule checks</p>
+</li>
+<li>
+<p>"Why is this bad?": a longer explanation of the pattern flagged by the rule and why it causes problems in real projects</p>
+<p>For <code>restriction</code> lints, you can consider using "Why restrict this?" instead. As described
+elsewhere, these lints may not be inherently "bad" and instead enforce patterns that
+projects want to opt into for consistency or other reasons.</p>
+</li>
+<li>
+<p>"Example": a code example showing the problematic code, as well as a code block showing the fixed code</p>
+</li>
 </ul>
 <p>Some rules benefit from additional documentation. These sections usually emerge through the
 implementation process and aren't required in a design proposal. "Fix safety" and "Options"
@@ -1097,8 +1106,8 @@ config:
     fontSize: 13px
 ---
 flowchart TD
-    A("Formatting, security,&lt;br/&gt;or language restriction?")
-    A --&gt;|Yes| B["Formatting · Security · Restriction"]
+    A("Formatting or restriction?")
+    A --&gt;|Yes| B["Formatting · Restriction"]
     A --&gt;|No| C("Too noisy or opinionated?")
 
     C --&gt;|Yes| D["Pedantic"]
@@ -1113,17 +1122,20 @@ flowchart TD
     I --&gt;|Faster| K["Performance"]
     I --&gt;|Idiomatic| L["Style"]</code></pre>
 <p>The first question filters out special categories of rules: those that relate to the visual
-presentation of code (<code>formatting</code>), those that relate to <code>security</code> vulnerabilities, and those that
-impose <code>restriction</code>s on certain features. "Restriction" here specifically means an arbitrary or
-severe restriction, not the broad way in which any lint rule could be considered to restrict usage.
-Examples of restriction lints are rules like <code>assert</code> (<code>S101</code>) and <code>print</code> (<code>T201</code>), which ban basic
-language features across the board.</p>
+presentation of code (<code>formatting</code>) and those that impose <code>restriction</code>s on certain features.
+"Restriction" here specifically means an arbitrary or severe restriction, not the broad way in which
+any lint rule could be considered to restrict usage. Clear examples of restriction lints are rules
+like <code>assert</code> (<code>S101</code>) and <code>print</code> (<code>T201</code>), which ban basic language features across the board, but
+<code>restriction</code> can also include rules like <code>invalid-todo-tag</code> (<code>TD001</code>) that enforce project-specific
+conventions without clearly improving the quality of your code.</p>
 <p>If none of these special categories is quite right, the next question asks you to judge whether the
 rule is too noisy or opinionated for general use. This is somewhat subjective, but an <a href="https://docs.astral.sh/ruff/contributing/#ecosystem-report">ecosystem
 report</a> can be helpful to see how many
-diagnostics are emitted in real projects.
-A large number of diagnostics doesn't immediately make a rule <code>pedantic</code>, but many false positives
-or diagnostics that reasonable Python users would disagree with do.</p>
+diagnostics are emitted in real projects. A large number of diagnostics doesn't immediately make a
+rule <code>pedantic</code>, but many false positives or diagnostics that reasonable Python users would disagree
+with do. This takes precedence over the underlying motivation of the rule. For example, a rule that
+flags an otherwise <code>suspicious</code> pattern or potential <code>performance</code> issue but has many false
+positives or is otherwise only marginally useful is still a <code>pedantic</code> rule.</p>
 <p>If a rule is not overly pedantic, we next consider the intention of the rule. If the main goal is
 detecting code that is incorrect, the options narrow to <code>correctness</code> or <code>suspicious</code>. Rules in the
 <code>correctness</code> category typically cause immediate issues like syntax or runtime errors, or silently
@@ -1149,7 +1161,9 @@ additional things to watch out for are:</p>
 formatter, we are not eager to add more. Similarly, we should avoid rules that mainly support
 type checker usage, when type checkers themselves emit similar diagnostics. Most clearly, we
 should avoid rules that overlap or conflict with other lint rules. This often suggests that the
-existing rule should instead be made configurable to toggle between the two behaviors.</p>
+existing rule should instead be made configurable to toggle between the two behaviors, or that
+the rules belong in the <code>formatting</code> or <code>restriction</code> categories, as these are the only
+categories that allow conflicting rules.</p>
 <p>Checking both the input and output examples from your rule proposal with <code>ALL</code> rules selected in
 the <a href="https://play.ruff.rs/1265904d-f03c-4d22-aa87-1e6ca16708c2">linter</a>, with the <a href="https://play.ruff.rs/1265904d-f03c-4d22-aa87-1e6ca16708c2?secondary=Format">formatter</a>, and with a <a href="https://play.ty.dev/b2d4212e-1243-4d75-a340-ae6ff2e2a6ca">type checker</a> like ty is a good quick check for
 conflicts.</p>

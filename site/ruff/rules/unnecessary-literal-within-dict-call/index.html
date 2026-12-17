@@ -930,7 +930,7 @@
 <h1 id="unnecessary-literal-within-dict-call-c418"><a class="toclink" href="#unnecessary-literal-within-dict-call-c418">unnecessary-literal-within-dict-call (C418)</a></h1>
 <p><small>
 Added in <a href="https://github.com/astral-sh/ruff/releases/tag/v0.0.262">v0.0.262</a> ·
-Category: <a href="../?category=complexity">complexity</a> ·
+Category: <a href="../?category=performance">performance</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27unnecessary-literal-within-dict-call%27%20OR%20C418)" target="_blank">Related issues</a> ·
 <a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fflake8_comprehensions%2Frules%2Funnecessary_literal_within_dict_call.rs#L38" target="_blank">View source</a>
 </small></p>
@@ -940,7 +940,7 @@ Category: <a href="../?category=complexity">complexity</a> ·
 <p>Checks for <code>dict()</code> calls that take unnecessary dict literals or dict
 comprehensions as arguments.</p>
 <h2 id="why-is-this-bad"><a class="toclink" href="#why-is-this-bad">Why is this bad?</a></h2>
-<p>It's unnecessary to wrap a dict literal or comprehension within a <code>dict()</code>
+<p>It's inefficient to wrap a dict literal or comprehension within a <code>dict()</code>
 call, since the literal or comprehension syntax already returns a
 dictionary.</p>
 <h2 id="example"><a class="toclink" href="#example">Example</a></h2>

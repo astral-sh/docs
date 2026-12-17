@@ -930,7 +930,7 @@
 <h1 id="suspicious-unverified-context-usage-s323"><a class="toclink" href="#suspicious-unverified-context-usage-s323">suspicious-unverified-context-usage (S323)</a></h1>
 <p><small>
 Added in <a href="https://github.com/astral-sh/ruff/releases/tag/v0.0.258">v0.0.258</a> ·
-Category: <a href="../?category=security">security</a> ·
+Category: <a href="../?category=suspicious">suspicious</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27suspicious-unverified-context-usage%27%20OR%20S323)" target="_blank">Related issues</a> ·
 <a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fflake8_bandit%2Frules%2Fsuspicious_function_call.rs#L908" target="_blank">View source</a>
 </small></p>
@@ -944,7 +944,7 @@ certificates by default, which could allow an attacker to perform a "man in
 the middle" attack by intercepting and modifying traffic between client and
 server.</p>
 <p>To support legacy environments, <code>ssl._create_unverified_context</code> reverts to
-the previous behavior that does perform verification. Otherwise, use
+the previous behavior that does not perform verification. Otherwise, use
 <code>ssl.create_default_context</code> to create a secure context.</p>
 <p>In <a href="https://docs.astral.sh/ruff/preview/">preview</a>, this rule will also flag references to <code>ssl._create_unverified_context</code>.</p>
 <h2 id="example"><a class="toclink" href="#example">Example</a></h2>
