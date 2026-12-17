@@ -120,10 +120,6 @@ uv stores default [project virtual environments](../projects/layout/#centralized
 
 The `uv check` command runs Python type checking with ty. It uses the project's environment to resolve imports and can synchronize that environment before checking; enabling this feature silences the preview warning.
 
-### [`content-addressed-cache`](#content-addressed-cache)
-
-uv identifies cached wheel archives by a digest of their contents. Matching archive contents can share a cache entry, reducing duplication when the same wheel contents are encountered more than once.
-
 ### [`detect-module-conflicts`](#detect-module-conflicts)
 
 uv warns when multiple packages install conflicting Python modules into the same environment. These conflicts can cause imports to depend on installation order, even when the packages have different distribution names.
@@ -169,6 +165,10 @@ The `uv init` command rejects the deprecated `--project` option. To choose where
 ### [`json-output`](#json-output)
 
 Commands that support `--output-format json`, such as `uv tree`, can produce machine-readable output for use by other tools. The JSON schemas are experimental and may change without warning; enabling this feature silences the preview warning.
+
+### [`local-date-exclude-newer`](#local-date-exclude-newer)
+
+In configuration files, `exclude-newer` and `exclude-newer-package` reject dates and datetimes without a UTC offset. The command line and `UV_EXCLUDE_NEWER` still accept local dates and use the system time zone.
 
 ### [`lock-without-metadata`](#lock-without-metadata)
 
@@ -257,6 +257,10 @@ The `uv export --format cyclonedx1.5` command exports a software bill of materia
 ### [`special-conda-env-names`](#special-conda-env-names)
 
 Conda environments named `base` or `root` are classified using their paths, like other named environments. The name alone does not cause uv to treat a user-created environment as the base Conda installation.
+
+### [`system-certs-default`](#system-certs-default)
+
+Enables [system certificates](../authentication/certificates/) by default on Linux.
 
 ### [`target-workspace-discovery`](#target-workspace-discovery)
 
