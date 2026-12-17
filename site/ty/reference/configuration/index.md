@@ -168,8 +168,6 @@ This setting controls when ty infers return types for functions without an expli
 
 Enabling return type inference will never override explicit return type annotations. Lambda functions are not affected by this setting and their return type will always be inferred.
 
-Return types for generator functions are currently not inferred, but we plan to change this soon.
-
 Functions in stubs and `if TYPE_CHECKING` blocks are never considered for return type inference.
 
 **Default value**: `"never"`
@@ -742,8 +740,6 @@ This setting controls when ty infers return types for functions without an expli
 - `"always"`: Infer return types for unannotated functions and methods.
 
 Enabling return type inference will never override explicit return type annotations. Lambda functions are not affected by this setting and their return type will always be inferred.
-
-Return types for generator functions are currently not inferred, but we plan to change this soon.
 
 Functions in stubs and `if TYPE_CHECKING` blocks are never considered for return type inference.
 
