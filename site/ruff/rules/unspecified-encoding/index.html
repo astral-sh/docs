@@ -930,24 +930,24 @@
 <h1 id="unspecified-encoding-plw1514"><a class="toclink" href="#unspecified-encoding-plw1514">unspecified-encoding (PLW1514)</a></h1>
 <p><small>
 Preview (since <a href="https://github.com/astral-sh/ruff/releases/tag/v0.1.1">v0.1.1</a>) ·
-Category: <a href="../?category=pedantic">pedantic</a> ·
+Category: <a href="../?category=suspicious">suspicious</a> ·
 <a href="https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27unspecified-encoding%27%20OR%20PLW1514)" target="_blank">Related issues</a> ·
-<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpylint%2Frules%2Funspecified_encoding.rs#L57" target="_blank">View source</a>
+<a href="https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpylint%2Frules%2Funspecified_encoding.rs#L61" target="_blank">View source</a>
 </small></p>
 <p>Derived from the <strong><a href="../#pylint-pl">Pylint</a></strong> linter.</p>
 <p>Fix is always available.</p>
 <p>This rule is unstable and in <a href="../../preview/">preview</a>. The <code>--preview</code> flag is required for use.</p>
 <h2 id="what-it-does"><a class="toclink" href="#what-it-does">What it does</a></h2>
 <p>Checks for uses of <code>open</code> and related calls without an explicit <code>encoding</code>
-argument.</p>
+argument when targeting Python versions before 3.15.</p>
 <h2 id="why-is-this-bad"><a class="toclink" href="#why-is-this-bad">Why is this bad?</a></h2>
 <p>Using <code>open</code> in text mode without an explicit encoding can lead to
 non-portable code, with differing behavior across platforms. While readers
 may assume that UTF-8 is the default encoding, in reality, the default
-is locale-specific.</p>
+is locale-specific before Python 3.15.</p>
 <p>Instead, consider using the <code>encoding</code> parameter to enforce a specific
 encoding. <a href="https://peps.python.org/pep-0597/">PEP 597</a> recommends the use of <code>encoding="utf-8"</code> as a default,
-and suggests that it may become the default in future versions of Python.</p>
+and this became the default in Python 3.15 (<a href="https://peps.python.org/pep-0686/">PEP 686</a>).</p>
 <p>If a locale-specific encoding is intended, use <code>encoding="locale"</code> on
 Python 3.10 and later, or <code>locale.getpreferredencoding()</code> on earlier versions,
 to make the encoding explicit.</p>
@@ -966,6 +966,10 @@ encoding, which may cause <code>UnicodeDecodeError</code> on non-UTF-8 systems.<
 <p>Use instead:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">open</span><span class="p">(</span><span class="s2">&quot;file.txt&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
 </code></pre></div>
+<h2 id="options"><a class="toclink" href="#options">Options</a></h2>
+<ul>
+<li><a href="../../settings/#target-version"><code>target-version</code></a></li>
+</ul>
 <h2 id="references"><a class="toclink" href="#references">References</a></h2>
 <ul>
 <li><a href="https://docs.python.org/3/library/functions.html#open">Python documentation: <code>open</code></a></li>
